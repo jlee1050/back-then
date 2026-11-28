@@ -186,6 +186,14 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 /* notes over the painting: the FOUND stamp sits on the paper's top-right corner (as on the Found screen) so it doesn't add a line */
 .painting-note .note-type .stamp { position: absolute; top: 4px; right: 8%; margin: 0; }
 
+/* ---------- Painted window background (shared/PaintedBackground.tsx) ---------- */
+/* Fixed behind everything (film layers sit above it). Anchored centre-bottom so the window and the person stay visible.
+   Scrim: stronger at the top (headings, text) and lighter over the window; cards keep their solid surface. */
+.bg-painting { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.bg-painting video, .bg-painting img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
+.bg-scrim { position: absolute; inset: 0;
+  background: linear-gradient(rgba(43,33,46,.82) 0%, rgba(43,33,46,.72) 40%, rgba(43,33,46,.55) 62%, rgba(43,33,46,.66) 78%, rgba(43,33,46,.78) 88%, rgba(43,33,46,.84) 100%); }
+
 /* ---------- Room picker ("Your rooms") ---------- */
 /* Each room is one card button in its own palette colour (distinct from the plum page); plum text on each:
    yellow 8.7:1, coral 5.0:1, orange 6.9:1. Coming-soon rooms: dashed border + "Coming soon" text, no picture. */
@@ -254,4 +262,4 @@ html:has(.setup), .app:has(.setup) { scroll-padding-bottom: calc(var(--cta-h) + 
 .setup-cta::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--s3); pointer-events: none;
   background: linear-gradient(rgba(43,33,46,0), var(--bg)); }
 button.block { width: 100%; min-height: 56px; font-weight: 700; }
-.ai-note { font-size: max(14px, .8em); color: var(--text-2); margin: var(--s3) 0 0; }
+.ai-note { font-size: max(14px, .8em); color: var(--text);   /* cream: the bottom light leak sits above the scrim here */ margin: var(--s3) 0 0; }
