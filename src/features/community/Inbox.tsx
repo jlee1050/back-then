@@ -22,7 +22,7 @@ export default function Inbox() {
         </div>
       )}
       {list.map((i) => (
-        <div key={i.id} className={`postit paper-${i.type}`} style={{ ...tiltStyle(i.id, reduceMotion), marginBottom: 28 }}>
+        <div key={i.id} className={`postit paper-${i.type}`} style={{ ...tiltStyle(i.id, reduceMotion), marginBottom: 32 }}>
           <Pin />
           <span className="note-type"><TypeIcon type={i.type} /> {TYPE_LABEL[i.type]} · in the {ROOMS.find((r) => r.id === i.roomId)?.label}</span>
           <div className="human">{i.text}</div>
@@ -32,7 +32,7 @@ export default function Inbox() {
       {shared.length > 0 && <>
         <h2 className="section-title">Shared from your neighbourhood</h2>
         {shared.map((i) => (
-          <div key={i.id} className={`postit paper-${i.type}`} style={{ ...tiltStyle(i.id, reduceMotion), marginBottom: 28 }}>
+          <div key={i.id} className={`postit paper-${i.type}`} style={{ ...tiltStyle(i.id, reduceMotion), marginBottom: 32 }}>
             <Pin />
             <span className="note-type"><TypeIcon type={i.type} /> {TYPE_LABEL[i.type]} · in the {ROOMS.find((r) => r.id === i.roomId)?.label}</span>
             <div className="human">{i.text}</div>

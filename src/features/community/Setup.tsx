@@ -50,15 +50,17 @@ export default function Setup() {
       <HeroNote />
 
       <ol className="steps" aria-label="How it works">
-        <li><PinIcon />Pin a memory</li>
-        <li><NeighboursIcon />Neighbours answer</li>
-        <li><CheckIcon /><span><span aria-hidden="true">✓ </span>Found</span></li>
+        <li><PinIcon /><span>Pin a memory</span></li>
+        <li><NeighboursIcon /><span>Neighbours answer</span></li>
+        <li><CheckIcon /><span>Found</span></li>
       </ol>
 
       <section className="card" aria-labelledby="setup-heading">
         <h2 id="setup-heading">Where did you live, and when?</h2>
-        <label htmlFor="setup-hometown">Hometown</label>
-        <input id="setup-hometown" value={hometown} placeholder="e.g. Scarborough" autoComplete="address-level2" onChange={(e) => setHometown(e.target.value)} />
+        <div className="field-group">
+          <label htmlFor="setup-hometown">Hometown</label>
+          <input id="setup-hometown" value={hometown} placeholder="e.g. Scarborough" autoComplete="address-level2" onChange={(e) => setHometown(e.target.value)} />
+        </div>
         <div className="year-pair">
           <div>
             <label htmlFor="setup-from">From</label>

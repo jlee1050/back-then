@@ -22,6 +22,9 @@
   --font-human: 'Caveat', 'Segoe Print', cursive;           /* human-written memories and answers (min 20px) */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;  /* headings and the app name */
   --tap: 48px;
+  /* Spacing: 8px scale only. Page side padding = --s3 (24px); gaps between sections = --s3 or --s4. */
+  --s1: 8px; --s2: 16px; --s3: 24px; --s4: 32px; --s6: 48px;
+  --cta-h: 88px;   /* pinned Continue bar on the first screen: 16 + 56 + 16 */
   /* Sticky notes: one hand-painted paper (public/assets/note.png), original colours for every type.
      Found notes only get a very subtle warm brightness lift; status is carried by the "✓ FOUND" stamp + text. */
   --paper-img: url('/assets/note.png');
@@ -37,14 +40,18 @@
 }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); }
-.app { min-height: 100vh; min-height: 100dvh; padding: 16px; max-width: 520px; margin: 0 auto; line-height: 1.4; overflow-x: clip; }
+.app { min-height: 100vh; min-height: 100dvh; padding: var(--s3); max-width: 520px; margin: 0 auto; line-height: 1.4; overflow-x: clip; }
 /* Presentation mode (laptop during the pitch): the app sits in a centred phone frame. On real phones there's no frame.
    The transform makes the frame the containing block for the fixed top bar / bottom nav / toast, so they stay inside it. */
 @media (min-width: 601px) {
   body { display: grid; place-items: center; min-height: 100vh; }
   .device { width: 390px; height: min(844px, calc(100vh - 32px)); border-radius: 44px; overflow: hidden; transform: translateZ(0);
     background: var(--bg); box-shadow: 0 0 0 10px #15101a, 0 0 0 11px rgba(251,243,228,.12), 0 30px 80px rgba(0,0,0,.55); }
-  .device > .app { height: 100%; min-height: 0; overflow-y: auto; max-width: none; }
+  .device > .app { height: 100%; min-height: 0; overflow-y: auto; max-width: none; scrollbar-width: none; }
+  .device > .app::-webkit-scrollbar { display: none; }
+  /* .app is the scroll container here, and sticky elements stay inside its padding: no top padding, so the top bar sits flush with the frame */
+  .device > .app { padding-top: 0; }
+  .device > .app > .topbar { margin-top: 0; }
 }
 button, input, textarea { font: inherit; min-height: var(--tap); }
 /* Secondary (default) button: transparent, orange border, cream text */
@@ -92,23 +99,24 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 
 /* App shell */
 .app.has-nav { padding-bottom: 104px; }
-.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px; margin: -16px -16px 16px; padding: max(8px, env(safe-area-inset-top)) 16px 8px;
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s1); margin: calc(-1 * var(--s3)) calc(-1 * var(--s3)) var(--s3); padding: max(var(--s1), env(safe-area-inset-top)) var(--s3) var(--s1);
   background: var(--surface); border-bottom: 1px solid rgba(238,154,84,.35); }
-.brand { margin-right: auto; }
-.seg { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
-.seg button { border: 0; border-radius: 0; padding: 6px 14px; background: transparent; color: var(--text); }
+.brand { margin: 0; }
+/* 1px ring drawn inside the control so the whole thing is exactly 48px tall, same as the gear */
+.seg { display: inline-flex; height: var(--tap); margin-left: auto; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
+.seg button { height: var(--tap); border: 0; border-radius: 0; padding: 0 var(--s2); background: transparent; color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.icon-btn { width: var(--tap); padding: 0; display: inline-grid; place-items: center; }
-.sheet { border: 0; border-radius: 16px; padding: 20px; width: min(358px, calc(100% - 32px)); color: var(--text); background: var(--surface); }
+.icon-btn { width: var(--tap); height: var(--tap); padding: 0; display: inline-grid; place-items: center; border-width: 1px; }
+.sheet { border: 0; border-radius: 16px; padding: var(--s3); width: min(358px, calc(100% - 32px)); color: var(--text); background: var(--surface); }
 .sheet::backdrop { background: rgba(43,33,46,.75); }
 .sheet h2 { margin-top: 0; }
-.field { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.field select { font: inherit; min-height: var(--tap); padding: 0 8px; }
+.field { display: flex; align-items: center; gap: var(--s2); margin-bottom: var(--s2); }
+.field select { font: inherit; min-height: var(--tap); padding: 0 var(--s2); }
 .field.check input { width: 24px; height: 24px; min-height: 0; }
 /* Bottom nav (phone tab bar): icon on top, label below, so "Were you there?" fits in full. */
 .bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(520px, 100%); z-index: 30; display: flex; gap: 8px;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid rgba(238,154,84,.35); }
-.bottomnav button { flex: 1 1 auto; min-height: 60px; padding: 6px 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  padding: var(--s1) var(--s3) calc(var(--s1) + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid rgba(238,154,84,.35); }
+.bottomnav button { flex: 1 1 auto; min-height: 60px; padding: var(--s1); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   border: 0; border-radius: 12px; font-size: .8em; line-height: 1.15; text-align: center; text-wrap: balance; }
 .bottomnav button[aria-current="page"] { background: var(--primary); color: var(--on-primary); font-weight: 700; }
 .tab-icon { position: relative; display: inline-grid; }
@@ -116,20 +124,20 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .badge { display: inline-grid; place-items: center; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
   background: var(--badge); color: var(--on-badge); font-size: .75rem; font-weight: 700; }
 .tab-icon .badge { position: absolute; top: -8px; left: 14px; box-shadow: 0 0 0 2px var(--surface); }
-.app.has-nav { padding-bottom: calc(96px + env(safe-area-inset-bottom)); }
-.toast { position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 8px); z-index: 40; max-width: min(480px, calc(100% - 24px));
-  padding: 12px 16px; border-radius: 12px; background: var(--surface); color: var(--text); border: 2px solid var(--line);
+.app.has-nav { padding-bottom: calc(2 * var(--s6) + env(safe-area-inset-bottom)); }
+.toast { position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 8px); z-index: 40; max-width: min(480px, calc(100% - 2 * var(--s3)));
+  padding: var(--s2); border-radius: 16px; background: var(--surface); color: var(--text); border: 2px solid var(--line);
   opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
-.chips { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chips { list-style: none; padding: 0; margin: 0 0 var(--s3); display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--text-2); background: var(--surface); color: var(--text-2); }
-.empty { padding: 16px; margin: 12px 0; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); }
+.empty { padding: var(--s3); margin: var(--s3) 0; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); }
 .empty p { margin-top: 0; }
 .confirm { min-height: 1.4em; color: var(--text-2); }
 .found-stage { height: 220px; }
 .found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.room-head { margin-bottom: 12px; }
+.room-head { margin-bottom: var(--s3); }
 .room-head h1 { margin: 0; flex: 1 1 auto; font-size: 1.6em; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
@@ -167,41 +175,51 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 @keyframes develop { from { filter: saturate(.25) sepia(.35) brightness(1.15) blur(1.5px); opacity: .7; } to { filter: none; opacity: 1; } }
 
 /* ---------- Share a memory ---------- */
-.mode-toggle { border: 0; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.mode-toggle { border: 0; padding: 0; margin: 0 0 var(--s3); display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
 .mode-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.mode-toggle label { display: grid; place-items: center; min-height: var(--tap); padding: 4px 8px; text-align: center; line-height: 1.15; cursor: pointer; }
+.mode-toggle label { display: grid; place-items: center; min-height: var(--tap); padding: 0 var(--s1); text-align: center; line-height: 1.15; cursor: pointer; }
 .mode-toggle input:checked + label { background: var(--accent); color: var(--on-accent); font-weight: 700; }
 .mode-toggle input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -5px; box-shadow: inset 0 0 0 2px var(--plum); }
-.remember-form { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.remember-form { display: flex; flex-direction: column; gap: var(--s1); margin-top: var(--s1); }
 .remember-form label { font-weight: 600; }
 .remember-form textarea { width: 100%; }
 .postit .confirm { color: var(--ink); }
-.remember-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 24px; }
+.remember-list { list-style: none; padding: 0; margin: var(--s3) 0; display: grid; gap: var(--s3); }
 .who { display: block; font-size: .8em; font-weight: 700; }
-.section-title { margin: 32px 0 20px; font-size: 1.3em; }
+.section-title { margin: var(--s4) 0 var(--s3); font-size: 1.3em; }
 
 /* ---------- First screen (Setup) ---------- */
 ::placeholder { color: #c9c1b4; opacity: 1; }   /* 8.7:1 on the plum input */
-.setup-title h1 { font-size: 2.6em; line-height: 1.1; margin: 8px 0 4px; }
+/* 6. intro block centred (heading, tagline, hero, steps); the form card stays left-aligned */
+.setup-title { padding-top: var(--s1); text-align: center; }   /* padding, not margin: a margin would collapse into the top bar margin */
+.setup-title h1 { font-size: 2.6em; line-height: 1.1; margin: 0 0 var(--s1); }
 .tagline { margin: 0; }
-.hero { display: flex; justify-content: center; padding: 30px 0 4px; }
+.hero { display: flex; justify-content: center; padding: var(--s3) 0; }
 .hero-note { width: min(300px, 100%); }
-.hero-text { margin: 0 0 6px; }
+.hero-text { margin: 0 0 var(--s1); }
 .hero-note .stamp { animation: stamp-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
 @keyframes stamp-in { from { opacity: 0; transform: rotate(-8deg) scale(1.8); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
-.steps { list-style: none; padding: 0; margin: 20px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
-.steps li { display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.25; }
+.steps { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); align-items: start; text-align: center; }
+.steps li { display: grid; grid-template-rows: 28px auto; justify-items: center; align-content: start; gap: var(--s1); line-height: 1.25; }
+.steps li > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .steps svg { color: var(--yellow); }
-.card { background: var(--surface); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 6px; }
-.card h2 { margin: 0 0 8px; font-size: 1.25em; line-height: 1.25; }
+.card { background: var(--surface); border-radius: 16px; padding: var(--s3); display: flex; flex-direction: column; gap: var(--s2); }
+.card h2 { margin: 0; font-size: 1.25em; line-height: 1.25; }
+.field-group { display: flex; flex-direction: column; gap: var(--s1); }
 .card label { font-weight: 600; }
-.card input, .card select { width: 100%; min-height: var(--tap); padding: 0 12px; font: inherit; background: var(--bg); }
-.year-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
-.year-pair > div { display: flex; flex-direction: column; gap: 6px; }
-.field-error { min-height: 1.4em; margin: 4px 0 0; color: var(--text-2); display: flex; gap: 6px; align-items: center; }
+.card input, .card select { width: 100%; min-height: var(--tap); padding: 0 var(--s2); font: inherit; background: var(--bg); }
+.year-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
+.year-pair > div { display: flex; flex-direction: column; gap: var(--s1); }
+.field-error { margin: 0; color: var(--text-2); display: flex; gap: var(--s1); align-items: center; }
+.field-error:empty { display: none; }
 .helper { margin: 0; color: var(--text-2); }
-/* Continue stays within thumb reach: sticks to the bottom of the screen while scrolling */
-.setup-cta { position: sticky; bottom: 0; z-index: 5; margin-top: 8px; padding: 16px 0 calc(12px + env(safe-area-inset-bottom));
-  background: linear-gradient(rgba(43,33,46,0), var(--bg) 35%); }
+/* Continue: pinned to the bottom for thumb reach, but never covering a field. Solid plum bar with a soft fade on top;
+   the screen gets bottom padding equal to the bar height + safe area, and focused fields scroll clear of it. */
+.setup { padding-bottom: calc(var(--cta-h) + env(safe-area-inset-bottom)); }
+html:has(.setup), .app:has(.setup) { scroll-padding-bottom: calc(var(--cta-h) + env(safe-area-inset-bottom) + var(--s2)); }
+.setup-cta { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(520px, 100%); z-index: 20;
+  padding: var(--s2) var(--s3) calc(var(--s2) + env(safe-area-inset-bottom)); background: var(--bg); }
+.setup-cta::before { content: ''; position: absolute; left: 0; right: 0; bottom: 100%; height: var(--s3); pointer-events: none;
+  background: linear-gradient(rgba(43,33,46,0), var(--bg)); }
 button.block { width: 100%; min-height: 56px; font-weight: 700; }
-.ai-note { font-size: max(14px, .8em); color: var(--text-2); margin: 4px 0 8px; }
+.ai-note { font-size: max(14px, .8em); color: var(--text-2); margin: var(--s3) 0 0; }

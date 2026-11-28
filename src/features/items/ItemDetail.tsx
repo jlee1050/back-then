@@ -44,7 +44,7 @@ export default function ItemDetail() {
       <h2>Replies</h2>
       {item.replies.length === 0 && <p>No replies yet. People from {item.hometown} will see this.</p>}
       {item.replies.map((r) => (
-        <div key={r.id} className="postit" style={{ marginBottom: 20 }}>
+        <div key={r.id} className="postit" style={{ marginBottom: 24 }}>
           <Pin />
           <strong>{r.author}</strong>: <span className="human">{r.text}</span>
           {r.transcript && <div><small>Transcript: {r.transcript}</small></div>}

@@ -6,11 +6,11 @@ import SettingsSheet from './SettingsSheet'
 
 // Slim app bar: name, demo user switcher (segmented control), settings.
 export default function TopBar() {
-  const { user, switchUser } = useApp()
+  const { user, switchUser, screen } = useApp()
   const [open, setOpen] = useState(false)
   return (
     <header className="topbar">
-      <span className="brand">{APP_NAME}</span>
+      {screen !== 'setup' && <span className="brand">{APP_NAME}</span>}
       <div className="seg" role="group" aria-label="Demo: viewing as">
         {[MOCK_USER, FRANK].map((u) => (
           <button key={u.name} aria-pressed={user?.name === u.name} onClick={() => switchUser(u)}>{u.name}</button>
