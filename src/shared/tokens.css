@@ -1,96 +1,120 @@
 /* Design tokens. Style-guide owner edits this file; everyone else only consumes variables. */
 :root {
-  --paper: #f3ead8; --ink: #1f2430; --postit: #f6d860; --found: #7fc8a9;
-  --ghost: #8a8f9c; --accent: #5b3fd1; --surface: #fffaf0;
+  /* Team palette: dark, cozy "candle-lit kitchen at night" */
+  --plum: #2b212e; --slate: #2a3338; --brick: #704446; --olive: #595944;
+  --coral: #dc775d; --orange: #ee9a54; --yellow: #f4b762; --cream: #fbf3e4;
+
+  /* Roles. Contrast checked (WCAG): text >= 4.5:1, UI borders/focus >= 3:1.
+     Never put cream/white text on orange, coral or yellow; never use brick or olive for text on dark backgrounds. */
+  --bg: var(--plum);              /* page */
+  --surface: var(--slate);        /* top bar, bottom nav, sheets, cards */
+  --text: var(--cream);           /* 14.0:1 on plum, 11.7:1 on slate */
+  --text-2: var(--yellow);        /* secondary text: 8.7:1 on plum, 7.2:1 on slate */
+  --primary: var(--yellow); --on-primary: var(--plum);   /* 8.7:1 */
+  --accent: var(--orange);  --on-accent: var(--plum);    /* selected states: 6.9:1 */
+  --line: var(--orange);          /* secondary button borders: 6.9:1 on plum, 5.8:1 on slate */
+  --focus: var(--coral);          /* two-tone ring with a plum inner ring, visible on any background */
+  --badge: var(--coral); --on-badge: var(--plum);        /* 5.0:1 */
+  --ink: var(--plum);             /* text on sticky-note paper: >= 5.3:1 even on the darkest painted pixel */
+  --stamp: var(--brick);          /* "✓ FOUND" stamp on its cream label: >= 5.1:1 */
+
   --font-ui: system-ui, sans-serif;          /* interface text */
   --font-human: Georgia, 'Times New Roman', serif; /* human-written memories (swap for handwritten face) */
   --tap: 48px;
-  /* Sticky notes: one hand-painted paper (public/assets/note.png), tinted per type with a subtle hue shift.
-     Checked: ink stays >= 8.7:1 on the darkest (orange) part of the paper for every tint below. */
+  /* Sticky notes: one hand-painted paper (public/assets/note.png), original colours for every type.
+     Found notes only get a very subtle warm brightness lift; status is carried by the "✓ FOUND" stamp + text. */
   --paper-img: url('/assets/note.png');
-  --tint-object: none;
-  --tint-place: hue-rotate(12deg);
-  --tint-experience: hue-rotate(-15deg);
-  --tint-found: hue-rotate(30deg);  /* slightly greener; found notes also get the "✓ FOUND" stamp */
-  --found-ink: #124e34;      /* "✓ FOUND" stamp text, >= 5:1 on every tinted paper */
+  --tint-found: brightness(1.05) saturate(1.05);
   /* 3D kitchen palette (read by KitchenScene3D / ItemModel3D) */
-  --k-floor: #c99a6b; --k-wall: #f1dcc0; --k-wall-side: #e6cba8; --k-trim: #8a5a3b;
-  --k-counter: #b9784a; --k-counter-top: #efe6d6; --k-fridge: #e9efe9; --k-radio: #a64b3c;
-  --k-sky: #f6c99a; --k-street: #8c8a86; --k-building-1: #b5654a; --k-building-2: #d39a6a; --k-fog: #f3ead8;
-  --m-house: #e4a672; --m-roof: #9c4a3a; --m-box: #c98a4a; --m-tape: #f1d58a;
-  --m-cassette: #3d4a6b; --m-label: #f3ead8; --m-reel: #e6e1d6;
+  --k-floor: #2a3338; --k-wall: #704446; --k-wall-side: #704446; --k-trim: #2b212e;
+  --k-cupboard: #595944; --k-counter: #fbf3e4; --k-counter-top: #fbf3e4; --k-fridge: #fbf3e4; --k-radio: #dc775d;
+  --k-sky: #2a3338; --k-street: #2b212e; --k-building-1: #595944; --k-building-2: #704446; --k-fog: #2b212e;
+  --k-light: #f4b762;
+  --m-house: #f4b762; --m-roof: #dc775d; --m-box: #ee9a54; --m-tape: #fbf3e4;
+  --m-cassette: #dc775d; --m-label: #fbf3e4; --m-reel: #2b212e;
+  --m-ghost: #fbf3e4;   /* lost items fade toward cream (+ cream outline) so they read against the brick walls */
 }
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--font-ui); }
+body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-ui); }
 .app { min-height: 100vh; padding: 16px; max-width: 520px; margin: 0 auto; line-height: 1.4; }
 button, input, textarea { font: inherit; min-height: var(--tap); }
-button { border: 2px solid var(--ink); background: var(--surface); border-radius: 10px; padding: 8px 16px; cursor: pointer; }
-button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+/* Secondary (default) button: transparent, orange border, cream text */
+button { border: 2px solid var(--line); background: transparent; color: var(--text); border-radius: 10px; padding: 8px 16px; cursor: pointer; }
+button.primary { background: var(--primary); color: var(--on-primary); border-color: var(--on-primary); }
+/* Selected / pressed states use the accent (after .primary so it wins) */
+button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+input, textarea, select { background: var(--surface); color: var(--text); border: 2px solid var(--line); border-radius: 8px; }
+input[type="checkbox"] { accent-color: var(--accent); }
+option { background: var(--surface); color: var(--text); }
+:root :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--plum); }
 .human { font-family: var(--font-human); }
 /* Sticky note look, shared by 2D notes (.postit) and 3D scene notes (.note).
-   The painted paper sits on ::before so its tint filter never touches the text. Padding keeps text inside the painted border. */
-.postit, .note { position: relative; isolation: isolate; transform: rotate(var(--tilt, 0deg));
+   The painted paper sits on ::before so any filter never touches the text. Padding keeps text inside the painted border. */
+.postit, .note { position: relative; isolation: isolate; transform: rotate(var(--tilt, 0deg)); color: var(--ink);
   background: none; border: 0; border-radius: 0; box-shadow: none; padding: max(30px, 1.7em) 13% max(28px, 1.6em); }
 .postit::before, .note::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background: var(--paper-img) center / 100% 100% no-repeat; filter: var(--paper-tint, none) drop-shadow(1px 2px 1px rgba(0,0,0,.15)); }
-.postit.paper-place, .note.paper-place { --paper-tint: var(--tint-place); }
-.postit.paper-object, .note.paper-object { --paper-tint: var(--tint-object); }
-.postit.paper-experience, .note.paper-experience { --paper-tint: var(--tint-experience); }
+  background: var(--paper-img) center / 100% 100% no-repeat; filter: var(--paper-tint, none) drop-shadow(1px 2px 1px rgba(0,0,0,.3)); }
 .postit.found, .note.found { --paper-tint: var(--tint-found); }
+/* Buttons on paper: secondary ones switch to plum text/border on a cream wash (cream text would fail on paper) */
+.postit button:not(.primary) { color: var(--ink); border-color: var(--ink); background: rgba(251,243,228,.6); }
 .pin { position: absolute; top: -16px; left: 50%; width: 44px; height: auto; transform: translateX(-50%); pointer-events: none; }
-.stamp { position: absolute; top: 2px; right: 10%; padding: 0 6px; border: 2px solid var(--found-ink); border-radius: 4px;
-  color: var(--found-ink); font: 800 .7em/1.5 var(--font-ui); letter-spacing: .06em; transform: rotate(-8deg); background: rgba(255,255,255,.6); }
+.stamp { position: absolute; top: 2px; right: 10%; padding: 0 6px; border: 2px solid var(--stamp); border-radius: 4px;
+  color: var(--stamp); font: 800 .7em/1.5 var(--font-ui); letter-spacing: .06em; transform: rotate(-8deg); background: rgba(251,243,228,.7); }
 .postit button, .postit small { font-family: var(--font-ui); }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Sticky note button (3D scene notes) */
 .note-anchor { transform: translate(-50%, 0); }
-.note { display: flex; flex-direction: column; gap: 2px; width: 210px; text-align: left; color: var(--ink); font-family: var(--font-ui); }
+.note { display: flex; flex-direction: column; gap: 2px; width: 210px; text-align: left; font-family: var(--font-ui); }
 .note-type, .note-status { display: flex; align-items: center; gap: 4px; font-size: .8em; font-weight: 600; }
 .note-type { flex-wrap: wrap; }
 .note-status svg, .note-status > span { flex: none; }
 .note-type .stamp { position: static; margin-left: auto; font-size: .85em; }
 .note-text { font-size: 1em; line-height: 1.25; }
 .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.ghost { opacity: .55; border: 2px dashed var(--ghost); border-radius: 8px; }
-.solid { background: var(--found); border-radius: 8px; }
-.sprite { text-align: left; width: 100%; border: 0; background: none; padding: 4px; }
+/* 2D item mark: the type icon, faded while lost, solid once found (decorative; the type label says the same) */
+.item-mark { display: inline-grid; flex: none; }
+.item-mark svg { width: 26px; height: 26px; }
+.item-mark.is-lost { opacity: .45; }
+.sprite { text-align: left; width: 100%; border: 0; background: none; padding: 4px; color: inherit; }
 .note-list { list-style: none; padding: 0; display: grid; gap: 16px; }
 
 /* App shell */
 .app.has-nav { padding-bottom: 104px; }
 .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px; margin: -16px -16px 16px; padding: 8px 16px;
-  background: var(--surface); border-bottom: 1px solid rgba(31,36,48,.15); }
+  background: var(--surface); border-bottom: 1px solid rgba(238,154,84,.35); }
 .brand { font-weight: 800; margin-right: auto; }
-.seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
-.seg button { border: 0; border-radius: 0; padding: 6px 14px; background: var(--surface); }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.seg { display: inline-flex; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 6px 14px; background: transparent; color: var(--text); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .icon-btn { width: var(--tap); padding: 0; display: inline-grid; place-items: center; }
-.sheet { border: 0; border-radius: 16px; padding: 20px; width: min(440px, calc(100% - 24px)); color: var(--ink); background: var(--surface); }
-.sheet::backdrop { background: rgba(31,36,48,.45); }
+.sheet { border: 0; border-radius: 16px; padding: 20px; width: min(440px, calc(100% - 24px)); color: var(--text); background: var(--surface); }
+.sheet::backdrop { background: rgba(43,33,46,.75); }
 .sheet h2 { margin-top: 0; }
 .field { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
-.field select { font: inherit; min-height: var(--tap); }
+.field select { font: inherit; min-height: var(--tap); padding: 0 8px; }
 .field.check input { width: 24px; height: 24px; min-height: 0; }
-.bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(520px, 100%); z-index: 30; display: flex; gap: 8px;
-  padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid rgba(31,36,48,.15); }
-.bottomnav button { flex: 1; padding: 8px; position: relative; }
-.bottomnav button[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--accent); font-weight: 700; }
+/* Bottom nav: tabs size to their labels and never wrap inside a label ("Were you there?" stays on one line).
+   If the screen is too narrow (e.g. Extra large text on a small phone) whole tabs wrap to a second row instead. */
+.bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(520px, 100%); z-index: 30; display: flex; flex-wrap: wrap; gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid rgba(238,154,84,.35); }
+.bottomnav button { flex: 1 1 auto; padding: 8px 12px; position: relative; white-space: nowrap; }
+.bottomnav button[aria-current="page"] { background: var(--primary); color: var(--on-primary); border-color: var(--primary); font-weight: 700; }
 .badge { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 6px; padding: 0 6px; border-radius: 999px;
-  background: var(--accent); color: #fff; font-size: .8em; font-weight: 700; }
+  background: var(--badge); color: var(--on-badge); font-size: .8em; font-weight: 700; }
 .toast { position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 8px); z-index: 40; max-width: min(480px, calc(100% - 24px));
-  padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+  padding: 12px 16px; border-radius: 12px; background: var(--surface); color: var(--text); border: 2px solid var(--line);
+  opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 .chips { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
-.chip { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(31,36,48,.3); background: var(--surface); }
-.empty { padding: 16px; margin: 12px 0; border: 2px dashed var(--ghost); border-radius: 12px; }
+.chip { padding: 4px 12px; border-radius: 999px; border: 1px solid var(--text-2); background: var(--surface); color: var(--text-2); }
+.empty { padding: 16px; margin: 12px 0; border: 2px dashed var(--line); border-radius: 12px; background: var(--surface); }
 .empty p { margin-top: 0; }
-.confirm { min-height: 1.4em; }
+.confirm { min-height: 1.4em; color: var(--text-2); }
 .found-stage { height: 220px; }
 .found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
-/* Disabled: dashed outline + text, still >= 4.5:1 (not just faded) */
-button:disabled, button.primary:disabled { background: var(--surface); color: #5c6170; border: 2px dashed #5c6170; cursor: not-allowed; }
+/* Disabled: dashed orange border, cream text at full opacity (not just faded) */
+button:disabled, button.primary:disabled { background: transparent; color: var(--text); border: 2px dashed var(--line); cursor: not-allowed; }

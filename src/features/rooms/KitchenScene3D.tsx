@@ -14,11 +14,12 @@ type V3 = [number, number, number]
 function readPalette() {
   const v = cssVar
   return {
-    floor: v('--k-floor', '#c99a6b'), wall: v('--k-wall', '#f1dcc0'), wallSide: v('--k-wall-side', '#e6cba8'),
-    trim: v('--k-trim', '#8a5a3b'), counter: v('--k-counter', '#b9784a'), counterTop: v('--k-counter-top', '#efe6d6'),
-    fridge: v('--k-fridge', '#e9efe9'), radio: v('--k-radio', '#a64b3c'), sky: v('--k-sky', '#f6c99a'),
-    street: v('--k-street', '#8c8a86'), building1: v('--k-building-1', '#b5654a'), building2: v('--k-building-2', '#d39a6a'),
-    fog: v('--k-fog', '#f3ead8'), label: v('--m-label', '#f3ead8'),
+    floor: v('--k-floor', '#2a3338'), wall: v('--k-wall', '#704446'), wallSide: v('--k-wall-side', '#704446'),
+    trim: v('--k-trim', '#2b212e'), cupboard: v('--k-cupboard', '#595944'), counter: v('--k-counter', '#fbf3e4'),
+    counterTop: v('--k-counter-top', '#fbf3e4'), fridge: v('--k-fridge', '#fbf3e4'), radio: v('--k-radio', '#dc775d'),
+    sky: v('--k-sky', '#2a3338'), street: v('--k-street', '#2b212e'), building1: v('--k-building-1', '#595944'),
+    building2: v('--k-building-2', '#704446'), fog: v('--k-fog', '#2b212e'), light: v('--k-light', '#f4b762'),
+    label: v('--m-label', '#fbf3e4'),
   }
 }
 type Palette = ReturnType<typeof readPalette>
@@ -83,9 +84,9 @@ function Kitchen({ c }: { c: Palette }) {
       <Box size={[3.3, 0.08, 0.78]} pos={[1.8, 0.99, -2.13]} color={c.counterTop} />
       {[1.0, 1.8, 2.6].map((x) => <Box key={x} size={[0.02, 0.7, 0.01]} pos={[x, 0.5, -1.795]} color={c.trim} />)}
       {/* open shelves + cupboard */}
-      <Box size={[1.5, 0.06, 0.35]} pos={[0.95, 2.5, -2.33]} color={c.trim} />
-      <Box size={[1.5, 0.06, 0.35]} pos={[0.95, 3.15, -2.33]} color={c.trim} />
-      <Box size={[1.4, 0.9, 0.4]} pos={[2.6, 2.75, -2.3]} color={c.counter} />
+      <Box size={[1.5, 0.06, 0.35]} pos={[0.95, 2.5, -2.33]} color={c.cupboard} />
+      <Box size={[1.5, 0.06, 0.35]} pos={[0.95, 3.15, -2.33]} color={c.cupboard} />
+      <Box size={[1.4, 0.9, 0.4]} pos={[2.6, 2.75, -2.3]} color={c.cupboard} />
       <Box size={[0.02, 0.8, 0.01]} pos={[2.6, 2.75, -2.095]} color={c.trim} />
       <Cyl args={[0.1, 0.1, 0.25, 8]} pos={[1.5, 2.655, -2.3]} color={c.label} />
       {/* radio */}
@@ -108,8 +109,8 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
         <Canvas dpr={[1, 1.5]} camera={{ position: BASE_CAM.toArray() as V3, fov: 50 }}>
           <color attach="background" args={[c.fog]} />
           <fog attach="fog" args={[c.fog, 11, 26]} />
-          <ambientLight intensity={0.7} color="#fff1dc" />
-          <directionalLight position={[4, 6, 5]} intensity={1.0} color="#ffe2b8" />
+          <ambientLight intensity={1.5} color={c.light} />
+          <directionalLight position={[4, 6, 5]} intensity={1.8} color={c.light} />
           <CameraRig />
           <Kitchen c={c} />
           {items.map((i) => {

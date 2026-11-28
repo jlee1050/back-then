@@ -30,7 +30,7 @@ function RoomBlock({ room, index }: { room: RoomDef; index: number }) {
     <group ref={ref} position={[(index - 1) * 3.2, 0, 0]}
       onPointerOver={() => setHover(true)} onPointerOut={() => setHover(false)} onClick={() => selectRoom(room.id)}>
       <mesh><boxGeometry args={[2.6, 2.2, 2.2]} /><meshStandardMaterial color={room.color} flatShading /></mesh>
-      <mesh position={[0, 1.6, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.2, 1.1, 4]} /><meshStandardMaterial color="#6b4f3a" flatShading /></mesh>
+      <mesh position={[0, 1.6, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.2, 1.1, 4]} /><meshStandardMaterial color="#dc775d" flatShading /></mesh>
       <Html center position={[0, -1.7, 0]}><span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{room.label}</span></Html>
     </group>
   )

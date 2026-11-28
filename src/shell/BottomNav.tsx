@@ -8,7 +8,7 @@ export default function BottomNav() {
   return (
     <nav className="bottomnav" aria-label="Main">
       <button aria-current={screen === 'room' ? 'page' : undefined} onClick={() => go('room')}>Room</button>
-      <button className="primary" onClick={() => go('add')}><span aria-hidden="true">+</span> Add</button>
+      <button onClick={() => go('add')}><span aria-hidden="true">+</span> Add</button>
       <button aria-current={screen === 'inbox' ? 'page' : undefined} onClick={() => go('inbox')}>
         Were you there?
         {waiting > 0 && <><span className="badge" aria-hidden="true">{waiting}</span><span className="sr-only">, {waiting} waiting</span></>}

@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Canvas } from '@react-three/fiber'
 import { useApp } from '../../shared/store'
 import { rememberLabel } from '../../shared/format'
-import { hasWebGL } from '../../shared/webgl'
+import { cssVar, hasWebGL } from '../../shared/webgl'
 import ErrorBoundary from '../../shared/ErrorBoundary'
 import ItemModel3D from '../items/ItemModel3D'
 import { FoundStamp, Pin, foundBy, tiltStyle } from '../items/StickyNote'
@@ -20,8 +20,8 @@ export default function Found() {
         <ErrorBoundary fallback={() => null}>
           <div className="found-stage" aria-hidden="true">
             <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.55, 1.7], fov: 40 }} onCreated={({ camera }) => camera.lookAt(0, 0.3, 0)}>
-              <ambientLight intensity={0.8} color="#fff1dc" />
-              <directionalLight position={[2, 3, 2]} intensity={1.1} color="#ffe2b8" />
+              <ambientLight intensity={0.9} color={cssVar('--k-light', '#f4b762')} />
+              <directionalLight position={[2, 3, 2]} intensity={1.2} color={cssVar('--k-light', '#f4b762')} />
               <group scale={1.6}><ItemModel3D type={item.type} found animateToFound /></group>
             </Canvas>
           </div>
