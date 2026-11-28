@@ -1,0 +1,31 @@
+import { useApp } from '../../shared/store'
+
+export default function ItemDetail() {
+  const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
+  const item = items.find((i) => i.id === itemId)
+  if (!item) return <main><button onClick={() => go('room')}>Back</button></main>
+  const mine = item.author === user?.name
+  return (
+    <main>
+      <button onClick={() => go('room')}>Back</button>
+      <h1 className="human">{item.text}</h1>
+      <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {item.rememberCount} people remember this too · Room: {item.roomId}</p>
+      <h2>Replies</h2>
+      {item.replies.length === 0 && <p>No replies yet. People from {item.hometown} will see this.</p>}
+      {item.replies.map((r) => (
+        <div key={r.id} className="postit human" style={{ marginBottom: 8 }}>
+          <strong>{r.author}</strong>: {r.text}
+          {r.transcript && <div><small>Transcript: {r.transcript}</small></div>}
+          {mine && item.status === 'lost' && (
+            <div className="row">
+              <button className="primary" onClick={() => confirmReply(item.id, r.id)}>That’s it</button>
+              <button onClick={() => rejectReply(item.id, r.id)}>Not quite</button>
+            </div>
+          )}
+          {r.verdict === 'not-quite' && <small>Not quite</small>}
+        </div>
+      ))}
+      <button onClick={() => alert('Reported (demo)')}>Report</button>
+    </main>
+  )
+}
