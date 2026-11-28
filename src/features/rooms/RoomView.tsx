@@ -2,11 +2,15 @@ import { useApp } from '../../shared/store'
 import { ROOMS } from './rooms'
 import ItemSprite from '../items/ItemSprite'
 import { FRANK, MOCK_USER } from '../../shared/mock'
+import KitchenScene3D from './KitchenScene3D'
+import ErrorBoundary from '../../shared/ErrorBoundary'
+import { hasWebGL } from '../../shared/webgl'
 
 export default function RoomView() {
   const { roomId, items, listView, user, textScale, reduceMotion, go, setPrefs, switchUser } = useApp()
   const room = ROOMS.find((r) => r.id === roomId)!
   const here = items.filter((i) => i.roomId === roomId)
+  const show3D = room.id === 'kitchen' && hasWebGL()
   return (
     <main>
       <div className="row" role="group" aria-label="Demo user">
@@ -14,7 +18,7 @@ export default function RoomView() {
         <button aria-pressed={user?.name === MOCK_USER.name} className={user?.name === MOCK_USER.name ? 'primary' : ''} onClick={() => switchUser(MOCK_USER)}>Maya</button>
         <button aria-pressed={user?.name === FRANK.name} className={user?.name === FRANK.name ? 'primary' : ''} onClick={() => switchUser(FRANK)}>Frank</button>
       </div>
-      <div className="row"><button onClick={() => go('select')}>Rooms</button><h1 style={{ margin: 0 }}>{room.label}</h1></div>
+      <div className="row"><button onClick={() => go('select')}>Rooms</button><h1 style={{ margin: 0 }}>{room.label}{room.built ? '' : ' (preview)'}</h1></div>
       <div className="row">
         <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView}>List view</button>
         <button className="primary" onClick={() => go('add')}>Add a memory</button>
@@ -32,8 +36,16 @@ export default function RoomView() {
       </div>
       {listView ? (
         <ul>{here.map((i) => <li key={i.id}><ItemSprite item={i} onOpen={() => go('detail', i.id)} /></li>)}</ul>
-      ) : (
-        // TODO(A): replace with the illustrated room art. Items are absolutely positioned on slots (x,y in %).
+      ) : show3D ? (
+        // 3D kitchen; falls back to the 2D room if WebGL errors.
+        <ErrorBoundary fallback={() => renderRoom2D()}><KitchenScene3D room={room} items={here} onOpen={(id) => go('detail', id)} /></ErrorBoundary>
+      ) : renderRoom2D()}
+    </main>
+  )
+
+  // 2D room: preview rooms, no WebGL, or 3D error. Items are absolutely positioned on slots (x,y in %).
+  function renderRoom2D() {
+    return (
         <div style={{ position: 'relative', height: 660, background: room.color, borderRadius: 12 }}>
           {here.map((i) => {
             const s = room.slots.find((x) => x.id === i.slotId)
@@ -41,7 +53,6 @@ export default function RoomView() {
               <ItemSprite item={i} onOpen={() => go('detail', i.id)} /></div> : null
           })}
         </div>
-      )}
-    </main>
-  )
+    )
+  }
 }

@@ -7,7 +7,10 @@ export type Zone = 'window' | 'shelf' | 'radio'
 
 export interface User { name: string; hometown: string; yearFrom: number; yearTo: number }
 
-export interface Slot { id: string; roomId: RoomId; x: number; y: number; zone?: Zone } // x,y in % of room art
+export interface Slot {
+  id: string; roomId: RoomId; x: number; y: number; zone?: Zone // x,y in % of room art (2D view)
+  pos3d?: [number, number, number]                             // world position in the 3D room scene
+}
 
 export interface RoomDef { id: RoomId; label: string; color: string; built: boolean; slots: Slot[] }
 
