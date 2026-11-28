@@ -24,7 +24,8 @@ export default function RoomPicker() {
               <button className={`room-card room-${r.id}${r.built ? '' : ' soon'}`} aria-current={here ? 'true' : undefined} onClick={() => selectRoom(r.id)}>
                 {r.id === 'kitchen'
                   ? <img className="room-thumb" src="/assets/kitchen/kitchen.png" alt="" />
-                  : <span className="room-thumb placeholder" aria-hidden="true" />}
+                  : <img className="room-thumb" src="/assets/background/background.jpg" alt="" />}
+                
                 <span className="room-card-text">
                   <span className="room-card-title">{r.label}</span>
                   <span className="room-card-blurb">{BLURB[r.id]}</span>
