@@ -1,6 +1,6 @@
-# Post-It Rooms
+# Memoria
 
-Pick a room from your childhood, post what you can't remember, and people from your hometown and years help you find it.
+Memoria: pick a room from your childhood, pin a sticky note for what you can't quite remember, and people from your hometown and years help you find it.
 Core loop: **post → routed by hometown + years → answer → "That's it" → Found.**
 
 ## Run
