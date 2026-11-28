@@ -14,8 +14,8 @@ export default function Inbox() {
       <h1>Were you there?</h1>
       {list.length === 0 && <p>Nothing from {mine.hometown} right now. Check back soon.</p>}
       {list.map((i) => (
-        <div key={i.id} className="postit human" style={{ marginBottom: 8 }}>
-          <small>{TYPE_LABEL[i.type]} · {ROOMS.find((r) => r.id === i.roomId)?.label}</small><div>{i.text}</div>
+        <div key={i.id} className="postit" style={{ marginBottom: 8 }}>
+          <small>{TYPE_LABEL[i.type]} · {ROOMS.find((r) => r.id === i.roomId)?.label}</small><div className="human">{i.text}</div>
           <div className="row"><button className="primary" onClick={() => go('answer', i.id)}>I know this</button><button onClick={() => remember(i.id)}>I remember this too</button></div>
         </div>
       ))}

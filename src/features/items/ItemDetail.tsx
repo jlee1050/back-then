@@ -1,5 +1,6 @@
 import { useApp } from '../../shared/store'
 import { ROOMS } from '../rooms/rooms'
+import { rememberLabel } from '../../shared/format'
 
 export default function ItemDetail() {
   const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
@@ -10,12 +11,12 @@ export default function ItemDetail() {
     <main>
       <button onClick={() => go('room')}>Back</button>
       <h1 className="human">{item.text}</h1>
-      <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {item.rememberCount} people remember this too · Room: {ROOMS.find((r) => r.id === item.roomId)?.label}</p>
+      <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {rememberLabel(item.rememberCount)} · Room: {ROOMS.find((r) => r.id === item.roomId)?.label}</p>
       <h2>Replies</h2>
       {item.replies.length === 0 && <p>No replies yet. People from {item.hometown} will see this.</p>}
       {item.replies.map((r) => (
-        <div key={r.id} className="postit human" style={{ marginBottom: 8 }}>
-          <strong>{r.author}</strong>: {r.text}
+        <div key={r.id} className="postit" style={{ marginBottom: 8 }}>
+          <strong>{r.author}</strong>: <span className="human">{r.text}</span>
           {r.transcript && <div><small>Transcript: {r.transcript}</small></div>}
           {mine && item.status === 'lost' && (
             <div className="row">

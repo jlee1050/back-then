@@ -24,7 +24,8 @@ export default function AddItem() {
           <button key={t} aria-pressed={type === t} className={type === t ? 'primary' : ''} onClick={() => setType(t)}>{TYPE_LABEL[t]}</button>
         ))}
       </div>
-      <label>Describe it in a sentence<textarea className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} /></label>
+      <label htmlFor="add-text">Describe it in a sentence</label>
+      <textarea id="add-text" className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
       {/* TODO(B): tap-to-start / tap-to-stop recorder (NOT hold-to-talk) + live captions + editable transcript */}
       <button disabled>Record by voice (coming)</button>
       <p><small>Public places only. Don’t include home addresses or private names.</small></p>

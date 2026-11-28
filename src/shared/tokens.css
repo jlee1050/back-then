@@ -16,6 +16,8 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .human { font-family: var(--font-human); }
 .postit { background: var(--postit); padding: 10px 12px; border-radius: 4px; box-shadow: 2px 3px 0 rgba(0,0,0,.18); }
 .postit.found { background: var(--found); }
+.postit button, .postit small { font-family: var(--font-ui); }
+.clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ghost { opacity: .55; border: 2px dashed var(--ghost); border-radius: 8px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
