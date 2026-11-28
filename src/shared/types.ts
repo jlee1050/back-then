@@ -9,7 +9,8 @@ export interface User { name: string; hometown: string; yearFrom: number; yearTo
 
 export interface Slot {
   id: string; roomId: RoomId; x: number; y: number; zone?: Zone // x,y in % of room art (2D view)
-  pos3d?: [number, number, number]                             // world position in the 3D room scene
+  pos3d?: [number, number, number]                             // where the item's 3D model sits in the room scene
+  note3d?: [number, number, number]                            // where its sticky note is pinned (top centre); defaults to just below the model
 }
 
 export interface RoomDef { id: RoomId; label: string; color: string; built: boolean; slots: Slot[] }

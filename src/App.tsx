@@ -20,9 +20,10 @@ export default function App() {
   const withNav = screen === 'room' || screen === 'inbox' || screen === 'found'
   return (
     <ErrorBoundary fallback={(e) => (
-      <div className="app"><h1>Something broke on this screen</h1><pre style={{ whiteSpace: 'pre-wrap' }}>{e.message}</pre>
-        <button onClick={() => useApp.getState().go('setup')}>Back to start</button></div>
+      <div className="device"><div className="app"><h1>Something broke on this screen</h1><pre style={{ whiteSpace: 'pre-wrap' }}>{e.message}</pre>
+        <button onClick={() => useApp.getState().go('setup')}>Back to start</button></div></div>
     )}>
+    <div className="device">
     <div className={`app${withNav ? ' has-nav' : ''}${reduce ? ' reduce-motion' : ''}`} style={{ fontSize: `${scale * 18}px` }}>
       <TopBar />
       {screen === 'setup' && <Setup />}
@@ -35,6 +36,7 @@ export default function App() {
       {screen === 'found' && <Found />}
       {withNav && <BottomNav />}
       <Toast />
+    </div>
     </div>
     </ErrorBoundary>
   )

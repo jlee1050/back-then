@@ -11,7 +11,7 @@ function hasWebGL() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')) } catch { return false }
 }
 
-// Low-poly dollhouse block. Hover lifts it, click enters the room.
+// Low-poly dollhouse block. Tap/click enters the room; the hover lift is a mouse-only extra.
 function RoomBlock({ room, index }: { room: RoomDef; index: number }) {
   const ref = useRef<Group>(null)
   const [hover, setHover] = useState(false)
@@ -28,7 +28,7 @@ function RoomBlock({ room, index }: { room: RoomDef; index: number }) {
 
   return (
     <group ref={ref} position={[(index - 1) * 3.2, 0, 0]}
-      onPointerOver={() => setHover(true)} onPointerOut={() => setHover(false)} onClick={() => selectRoom(room.id)}>
+      onPointerOver={(e) => { if (e.pointerType === 'mouse') setHover(true) }} onPointerOut={() => setHover(false)} onClick={() => selectRoom(room.id)}>
       <mesh><boxGeometry args={[2.6, 2.2, 2.2]} /><meshStandardMaterial color={room.color} flatShading /></mesh>
       <mesh position={[0, 1.6, 0]} rotation={[0, Math.PI / 4, 0]}><coneGeometry args={[2.2, 1.1, 4]} /><meshStandardMaterial color="#dc775d" flatShading /></mesh>
       <Html center position={[0, -1.7, 0]}><span style={{ fontWeight: 700, whiteSpace: 'nowrap' }}>{room.label}</span></Html>

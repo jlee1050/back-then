@@ -13,8 +13,9 @@ export default function RoomView() {
   const show3D = room.id === 'kitchen' && hasWebGL()
   return (
     <main>
-      <div className="row"><button onClick={() => go('select')}>Rooms</button><h1 style={{ margin: 0 }}>{room.label}{room.built ? '' : ' (preview)'}</h1></div>
-      <div className="row">
+      <div className="row room-head">
+        <button onClick={() => go('select')}>Rooms</button>
+        <h1>{room.label}{room.built ? '' : ' (preview)'}</h1>
         <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView}>List view</button>
       </div>
       {here.length === 0 && (

@@ -6,6 +6,7 @@ import type { Item, RoomDef } from '../../shared/types'
 import { useApp } from '../../shared/store'
 import { cssVar } from '../../shared/webgl'
 import ItemModel3D from '../items/ItemModel3D'
+import { KITCHEN_VIEW } from './rooms'
 import StickyNote from '../items/StickyNote'
 
 type V3 = [number, number, number]
@@ -31,15 +32,18 @@ function Cyl({ args, pos, color, rot }: { args: [number, number, number, number]
   return <mesh position={pos} rotation={rot}><cylinderGeometry args={args} /><meshStandardMaterial color={color} flatShading /></mesh>
 }
 
-// Fixed cozy 3/4 camera with a few degrees of mouse parallax (off when reduceMotion is on). No orbit controls.
-const BASE_CAM = new Vector3(1.9, 2.5, 5.3)
-const LOOK_AT = new Vector3(0.2, 1.95, -2.2)
+// Fixed camera (see KITCHEN_VIEW in rooms.ts). Gentle mouse parallax on desktop only:
+// none on touch devices (no hover / coarse pointer) and none when reduceMotion is on. No orbit controls.
+const BASE_CAM = new Vector3(...KITCHEN_VIEW.camera)
+const LOOK_AT = new Vector3(...KITCHEN_VIEW.lookAt)
+const hasMouse = () => typeof window !== 'undefined' && window.matchMedia('(hover: hover) and (pointer: fine)').matches
 function CameraRig() {
   const reduce = useApp((s) => s.reduceMotion)
+  const still = reduce || !hasMouse()
   const target = useMemo(() => new Vector3(), [])
   useFrame(({ camera, pointer }, dt) => {
-    target.set(BASE_CAM.x + (reduce ? 0 : pointer.x * 0.35), BASE_CAM.y + (reduce ? 0 : pointer.y * 0.2), BASE_CAM.z)
-    if (reduce) camera.position.copy(target)
+    target.set(BASE_CAM.x + (still ? 0 : pointer.x * 0.35), BASE_CAM.y + (still ? 0 : pointer.y * 0.2), BASE_CAM.z)
+    if (still) camera.position.copy(target)
     else camera.position.lerp(target, Math.min(1, dt * 3))
     camera.lookAt(LOOK_AT)
   })
@@ -104,9 +108,9 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
   const notes = useRef<HTMLDivElement>(null!)
   const c = useMemo(readPalette, [])
   return (
-    <div style={{ position: 'relative', height: 560, borderRadius: 12, overflow: 'hidden' }}>
+    <div style={{ position: 'relative', height: KITCHEN_VIEW.height, borderRadius: 12, overflow: 'hidden' }}>
       <div aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
-        <Canvas dpr={[1, 1.5]} camera={{ position: BASE_CAM.toArray() as V3, fov: 50 }}>
+        <Canvas dpr={[1, 2]} camera={{ position: BASE_CAM.toArray() as V3, fov: KITCHEN_VIEW.fov }}>
           <color attach="background" args={[c.fog]} />
           <fog attach="fog" args={[c.fog, 11, 26]} />
           <ambientLight intensity={1.5} color={c.light} />
@@ -114,12 +118,13 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
           <CameraRig />
           <Kitchen c={c} />
           {items.map((i) => {
-            const pos = room.slots.find((s) => s.id === i.slotId)?.pos3d
-            if (!pos) return null
+            const slot = room.slots.find((s) => s.id === i.slotId)
+            if (!slot?.pos3d) return null
+            const pin: V3 = slot.note3d ?? [slot.pos3d[0], slot.pos3d[1] - 0.04, slot.pos3d[2]]
             return (
-              <group key={i.id} position={pos}>
-                <ItemModel3D type={i.type} found={i.status === 'found'} />
-                <Html portal={notes as MutableRefObject<HTMLElement>} position={[0, -0.04, 0]} zIndexRange={[20, 0]}>
+              <group key={i.id}>
+                <group position={slot.pos3d}><ItemModel3D type={i.type} found={i.status === 'found'} /></group>
+                <Html portal={notes as MutableRefObject<HTMLElement>} position={pin} zIndexRange={[20, 0]}>
                   <div className="note-anchor"><StickyNote item={i} onOpen={() => onOpen(i.id)} /></div>
                 </Html>
               </group>
