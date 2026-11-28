@@ -4,6 +4,7 @@ import ItemSprite from '../items/ItemSprite'
 import KitchenScene3D from './KitchenScene3D'
 import ErrorBoundary from '../../shared/ErrorBoundary'
 import { hasWebGL } from '../../shared/webgl'
+import { LensFlare } from '../../shared/FilmMood'
 
 // Demo user switcher and settings live in the top bar; Add / Were you there? live in the bottom nav.
 export default function RoomView() {
@@ -36,7 +37,8 @@ export default function RoomView() {
   // 2D room: preview rooms, no WebGL, or 3D error. Items are absolutely positioned on slots (x,y in %).
   function renderRoom2D() {
     return (
-        <div style={{ position: 'relative', height: 660, background: room.color, borderRadius: 12 }}>
+        <div style={{ position: 'relative', height: 660, background: room.color, borderRadius: 12, overflow: 'hidden' }}>
+          <LensFlare />
           {here.map((i) => {
             const s = room.slots.find((x) => x.id === i.slotId)
             return s ? <div key={i.id} style={{ position: 'absolute', left: `min(${s.x}%, 52%)`, top: `${s.y}%`, width: '46%' }}>

@@ -7,6 +7,7 @@ import { useApp } from '../../shared/store'
 import { cssVar } from '../../shared/webgl'
 import ItemModel3D from '../items/ItemModel3D'
 import { KITCHEN_VIEW } from './rooms'
+import { LensFlare } from '../../shared/FilmMood'
 import StickyNote from '../items/StickyNote'
 
 type V3 = [number, number, number]
@@ -109,7 +110,7 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
   const c = useMemo(readPalette, [])
   return (
     <div style={{ position: 'relative', height: KITCHEN_VIEW.height, borderRadius: 12, overflow: 'hidden' }}>
-      <div aria-hidden="true" style={{ position: 'absolute', inset: 0 }}>
+      <div aria-hidden="true" className="film-photo" style={{ position: 'absolute', inset: 0 }}>
         <Canvas dpr={[1, 2]} camera={{ position: BASE_CAM.toArray() as V3, fov: KITCHEN_VIEW.fov }}>
           <color attach="background" args={[c.fog]} />
           <fog attach="fog" args={[c.fog, 11, 26]} />
@@ -132,6 +133,10 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
           })}
         </Canvas>
       </div>
+      {/* LIGHT LAYER (later): hand-drawn sunlight streaks, public/assets/kitchen/light.png. Render it here, above the
+          counter layer and below the notes, e.g. <img src="/assets/kitchen/light.png" alt="" aria-hidden="true"
+          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', mixBlendMode: 'screen', pointerEvents: 'none' }} /> */}
+      <LensFlare />
       <div ref={notes} style={{ position: 'absolute', inset: 0, pointerEvents: 'none' }} />
     </div>
   )

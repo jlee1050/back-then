@@ -11,6 +11,7 @@ import ErrorBoundary from './shared/ErrorBoundary'
 import TopBar from './shell/TopBar'
 import BottomNav from './shell/BottomNav'
 import Toast from './shell/Toast'
+import FilmMood from './shared/FilmMood'
 
 // One screen at a time, driven by the store. No router needed for the demo.
 export default function App() {
@@ -25,6 +26,7 @@ export default function App() {
     )}>
     <div className="device">
     <div className={`app${withNav ? ' has-nav' : ''}${reduce ? ' reduce-motion' : ''}`} style={{ fontSize: `${scale * 18}px` }}>
+      <FilmMood />
       <TopBar />
       {screen === 'setup' && <Setup />}
       {screen === 'select' && <RoomSelect3D />}

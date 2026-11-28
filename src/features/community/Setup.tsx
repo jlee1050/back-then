@@ -24,7 +24,7 @@ function HeroNote() {
   }, [reduce])
   return (
     <div className="hero" aria-hidden="true">
-      <div className={`postit hero-note${found ? ' found' : ''}`} style={tiltStyle('hero-note', reduce)}>
+      <div className={`postit hero-note develop${found ? ' found' : ''}`} style={tiltStyle('hero-note', reduce)}>
         <Pin />
         {found && <FoundStamp />}
         <p className="human hero-text">The candy from the corner store by my school, ~2012</p>

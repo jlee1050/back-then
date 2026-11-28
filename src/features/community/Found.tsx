@@ -28,7 +28,7 @@ export default function Found() {
         </ErrorBoundary>
       )}
       <div role="status"><h1 className="found-title">✓ Found{by ? ` with ${by}` : ''}</h1></div>
-      <div className={`postit paper-${item.type} found`} style={{ ...tiltStyle(item.id, reduceMotion), marginBottom: 16 }}>
+      <div className={`postit paper-${item.type} found develop`} style={{ ...tiltStyle(item.id, reduceMotion), marginBottom: 16 }}>
         <Pin />
         <FoundStamp />
         <p className="human" style={{ margin: 0 }}>{item.text}</p>
