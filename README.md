@@ -3,10 +3,13 @@
 Memoria: pick a room from your childhood, pin a sticky note for what you can't quite remember, and people from your hometown and years help you find it.
 Core loop: **post → routed by hometown + years → answer → "That's it" → Found.**
 
-## Run
+## Live demo
+https://memoria-zeta-brown.vercel.app
+
+## Run locally
 ```
 npm install
-npm run dev        # https://memoria-zeta-brown.vercel.app
+npm run dev        # http://localhost:5173
 npm run typecheck
 ```
 
