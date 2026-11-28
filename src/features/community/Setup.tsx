@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import { useApp } from '../../shared/store'
-import { APP_NAME } from '../../shared/app'
 import { Pin, FoundStamp, tiltStyle } from '../items/StickyNote'
 import Icon from '../../shared/Icon'
 
@@ -41,8 +40,7 @@ export default function Setup() {
   return (
     <main className="setup">
       <header className="setup-title">
-        <h1>{APP_NAME}</h1>
-        <p className="tagline">Some memories only the people who were there can finish.</p>
+        <h1>Some memories you can’t finish alone.</h1>
       </header>
 
       <HeroNote />

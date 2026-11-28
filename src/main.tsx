@@ -5,11 +5,10 @@ import App from './App'
 import '@fontsource/caveat/500.css'
 import '@fontsource/caveat/600.css'
 import '@fontsource/caveat/700.css'
+import '@fontsource/fraunces/400.css'
+import '@fontsource/fraunces/500.css'
 import '@fontsource/fraunces/600.css'
 import '@fontsource/fraunces/700.css'
-import '@fontsource/nunito/400.css'
-import '@fontsource/nunito/600.css'
-import '@fontsource/nunito/700.css'
 import './shared/tokens.css'
 
 createRoot(document.getElementById('root')!).render(<React.StrictMode><App /></React.StrictMode>)

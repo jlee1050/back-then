@@ -21,7 +21,7 @@ export default function AddItem() {
     go('room')
   }
   return (
-    <main>
+    <main className="add-screen">
       <fieldset className="mode-toggle">
         <legend className="sr-only">Kind of sticky note</legend>
         <input type="radio" id="mode-lost" name="note-mode" value="lost" checked={mode === 'lost'} onChange={() => setMode('lost')} />
@@ -41,8 +41,10 @@ export default function AddItem() {
           <button key={t} aria-pressed={type === t} className={type === t ? 'primary' : ''} onClick={() => setType(t)}>{TYPE_LABEL[t]}</button>
         ))}
       </div>
-      <label htmlFor="add-text">Describe it in a sentence</label>
-      <textarea id="add-text" className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
+      <div className="field-group">
+        <label htmlFor="add-text">Describe it in a sentence</label>
+        <textarea id="add-text" className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
+      </div>
       {/* TODO(B): tap-to-start / tap-to-stop recorder (NOT hold-to-talk) + live captions + editable transcript */}
       <button disabled><Icon name="mic" /> Record by voice (coming soon)</button>
       <p><small>Public places only. Don’t include home addresses or private names.</small></p>

@@ -6,11 +6,12 @@ import SettingsSheet from './SettingsSheet'
 
 // Slim app bar: name, demo user switcher (segmented control), settings.
 export default function TopBar() {
-  const { user, switchUser, screen } = useApp()
+  const { user, switchUser, go } = useApp()
   const [open, setOpen] = useState(false)
   return (
     <header className="topbar">
-      {screen !== 'setup' && <span className="brand">{APP_NAME}</span>}
+      {/* Home: back to the first screen. Swap the text for the drawn logo later (keep the accessible name). */}
+      <button className="brand" aria-label={`${APP_NAME}, back to start`} onClick={() => go('setup')}>{APP_NAME}</button>
       <div className="seg" role="group" aria-label="Demo: viewing as">
         {[MOCK_USER, FRANK].map((u) => (
           <button key={u.name} aria-pressed={user?.name === u.name} onClick={() => switchUser(u)}>{u.name}</button>
