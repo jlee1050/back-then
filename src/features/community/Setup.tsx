@@ -8,7 +8,7 @@ export default function Setup() {
   const [yearTo, setTo] = useState(user?.yearTo ?? 2012)
   return (
     <main>
-      <h1>Where did you grow up?</h1>
+      <h1>Where did you live, and when?</h1>
       <label>Hometown<input value={hometown} onChange={(e) => setHometown(e.target.value)} /></label>
       <div className="row">
         <label>From<input type="number" value={yearFrom} onChange={(e) => setFrom(+e.target.value)} /></label>

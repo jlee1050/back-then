@@ -1,4 +1,5 @@
 import { useApp } from '../../shared/store'
+import { ROOMS } from '../rooms/rooms'
 
 export default function ItemDetail() {
   const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
@@ -9,7 +10,7 @@ export default function ItemDetail() {
     <main>
       <button onClick={() => go('room')}>Back</button>
       <h1 className="human">{item.text}</h1>
-      <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {item.rememberCount} people remember this too · Room: {item.roomId}</p>
+      <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {item.rememberCount} people remember this too · Room: {ROOMS.find((r) => r.id === item.roomId)?.label}</p>
       <h2>Replies</h2>
       {item.replies.length === 0 && <p>No replies yet. People from {item.hometown} will see this.</p>}
       {item.replies.map((r) => (
