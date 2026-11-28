@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { useApp } from '../shared/store'
-import { FRANK, MOCK_USER } from '../shared/mock'
+import { JUYEON, MISOOK } from '../shared/mock'
 import { APP_NAME } from '../shared/app'
 import SettingsSheet from './SettingsSheet'
 
@@ -13,7 +13,7 @@ export default function TopBar() {
       {/* Home: back to the first screen. Swap the text for the drawn logo later (keep the accessible name). */}
       <button className="brand" aria-label={`${APP_NAME}, back to start`} onClick={() => go('setup')}>{APP_NAME}</button>
       <div className="seg" role="group" aria-label="Demo: viewing as">
-        {[MOCK_USER, FRANK].map((u) => (
+        {[JUYEON, MISOOK].map((u) => (
           <button key={u.name} aria-pressed={user?.name === u.name} onClick={() => switchUser(u)}>{u.name}</button>
         ))}
       </div>

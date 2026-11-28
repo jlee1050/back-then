@@ -149,12 +149,12 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .found-stage { height: 220px; }
 .found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.room-head { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--s1); margin: var(--s1) 0 var(--s3); }
+.room-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s1); margin: var(--s1) 0 var(--s3); }
 .room-head h1 { margin: 0; font-size: 1.4em; text-align: center; }
 .room-head button { padding: 0 12px; font-size: .85em; white-space: nowrap; }
 .room-head button:first-child { justify-self: start; }
 .room-head button:last-child { justify-self: end; }
-.room-head .icon { width: 24px; }
+.room-head .icon { width: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
