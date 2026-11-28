@@ -9,7 +9,7 @@ const YEARS = Array.from({ length: YEAR_NOW - 1970 + 1 }, (_, i) => YEAR_NOW - i
 const svg = { width: 28, height: 28, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true } as const
 const WarnIcon = () => <svg {...svg} width={20} height={20}><path d="M12 3 2 20h20z" /><path d="M12 10v4M12 17h.01" /></svg>
 
-/** Decorative hero: a sticky note that goes from Lost to "✓ Found with Mi-sook" (instantly when reduceMotion is on). */
+/** Decorative hero: a sticky note that goes from Lost to "✓ Found with Misook" (instantly when reduceMotion is on). */
 function HeroNote() {
   const reduce = useApp((s) => s.reduceMotion)
   const [found, setFound] = useState(reduce)
@@ -25,7 +25,7 @@ function HeroNote() {
         <Pin />
         {found && <FoundStamp />}
         <p className="human hero-text">Strawberry jjondeugi from the stationery shop by the school gate</p>
-        <span className="note-status">{found ? <><Icon name="found" size={24} /> Found with Mi-sook</> : 'Lost'}</span>
+        <span className="note-status">{found ? <><Icon name="found" size={24} /> Found with Misook</> : 'Lost'}</span>
       </div>
     </div>
   )

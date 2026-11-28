@@ -115,7 +115,7 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .brand { margin: 0; padding: 0 var(--s1); border: 0; background: none; color: var(--text); font-size: 1.15em; }
 /* 1px ring drawn inside the control so the whole thing is exactly 48px tall, same as the gear */
 .seg { display: inline-flex; height: var(--tap); margin-left: auto; border-radius: 999px; overflow: hidden; }
-.seg button { height: var(--tap); border: 0; border-radius: 0; padding: 0 12px; background: transparent; color: var(--text); }
+.seg button { white-space: nowrap; height: var(--tap); border: 0; border-radius: 0; padding: 0 12px; background: transparent; color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
 .icon-btn { flex: none; width: var(--tap); height: var(--tap); padding: 0; display: inline-grid; place-items: center; border-width: 1px; }
 .sheet { border: 0; box-shadow: 0 0 32px rgba(244,183,98,.18); border-radius: 16px; padding: var(--s3); width: min(358px, calc(100% - 32px)); color: var(--text); background: var(--surface); }
