@@ -1,6 +1,6 @@
 import { useApp } from './shared/store'
 import Setup from './features/community/Setup'
-import RoomSelect3D from './features/rooms/RoomSelect3D'
+import RoomPicker from './features/rooms/RoomPicker'
 import RoomView from './features/rooms/RoomView'
 import AddItem from './features/items/AddItem'
 import ItemDetail from './features/items/ItemDetail'
@@ -29,7 +29,7 @@ export default function App() {
       <FilmMood />
       <TopBar />
       {screen === 'setup' && <Setup />}
-      {screen === 'select' && <RoomSelect3D />}
+      {screen === 'select' && <RoomPicker />}
       {screen === 'room' && <RoomView />}
       {screen === 'add' && <AddItem />}
       {screen === 'detail' && <ItemDetail />}

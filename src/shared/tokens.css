@@ -186,6 +186,26 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 /* notes over the painting: the FOUND stamp sits on the paper's top-right corner (as on the Found screen) so it doesn't add a line */
 .painting-note .note-type .stamp { position: absolute; top: 4px; right: 8%; margin: 0; }
 
+/* ---------- Room picker ("Your rooms") ---------- */
+/* Each room is one card button in its own palette colour (distinct from the plum page); plum text on each:
+   yellow 8.7:1, coral 5.0:1, orange 6.9:1. Coming-soon rooms: dashed border + "Coming soon" text, no picture. */
+.picker-title { margin: 0 0 var(--s3); }
+.room-cards { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--s2); }
+.room-card { width: 100%; display: grid; gap: var(--s2); padding: var(--s2); border-radius: 16px; text-align: left; color: var(--plum);
+  border: 2px solid transparent; }
+.room-kitchen { background: var(--yellow); }
+.room-bedroom { background: var(--coral); }
+.room-living { background: var(--orange); }
+.room-card.soon { border: 2px dashed var(--plum); }
+.room-card[aria-current] { box-shadow: 0 0 0 3px var(--cream); }
+.room-thumb { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: center 45%; border-radius: 12px; }
+.room-thumb.placeholder { aspect-ratio: 16 / 5; background: repeating-linear-gradient(135deg, rgba(43,33,46,.14) 0 10px, rgba(43,33,46,0) 10px 20px); }
+.room-card-text { display: grid; gap: var(--s1); }
+.room-card-title { font-family: var(--font-display); font-weight: 700; font-size: 1.3em; line-height: 1.2; }
+.room-card-tags { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.room-card-tags:empty { display: none; }
+.tag { padding: 2px var(--s1); border-radius: 999px; background: var(--plum); color: var(--cream); font-size: .8em; font-weight: 700; }
+
 /* ---------- Share a memory ---------- */
 .mode-toggle { border: 0; padding: 0; margin: 0 0 var(--s3); display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
 .mode-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }

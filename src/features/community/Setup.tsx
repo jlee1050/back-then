@@ -35,7 +35,7 @@ function HeroNote() {
 }
 
 export default function Setup() {
-  const { user, setUser, go } = useApp()
+  const { user, setUser, selectRoom } = useApp()
   const [hometown, setHometown] = useState(user?.hometown ?? '')
   const [yearFrom, setFrom] = useState(user?.yearFrom ?? 2003)
   const [yearTo, setTo] = useState(user?.yearTo ?? 2012)
@@ -80,7 +80,7 @@ export default function Setup() {
       </section>
 
       <div className="setup-cta">
-        <button className="primary block" disabled={badRange} onClick={() => { setUser({ name: user?.name ?? 'Maya', hometown, yearFrom, yearTo }); go('select') }}>Continue</button>
+        <button className="primary block" disabled={badRange} onClick={() => { setUser({ name: user?.name ?? 'Maya', hometown, yearFrom, yearTo }); selectRoom('kitchen') }}>Continue</button>
       </div>
 
       <p className="ai-note">Captions use automatic speech-to-text. No generative AI is used for memories or answers.</p>
