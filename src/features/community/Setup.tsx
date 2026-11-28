@@ -48,7 +48,7 @@ export default function Setup() {
       <ol className="steps" aria-label="How it works">
         <li><Icon name="place" size={40} /><span>Pin a memory</span></li>
         <li><Icon name="answer" size={40} /><span>Neighbours answer</span></li>
-        <li><Icon name="home" size={40} /><span>Found</span></li>
+        <li><Icon name="found" size={40} /><span>Found</span></li>
       </ol>
 
       <section className="card" aria-labelledby="setup-heading">
