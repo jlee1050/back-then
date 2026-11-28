@@ -6,7 +6,7 @@ Core loop: **post → routed by hometown + years → answer → "That's it" → 
 ## Run
 ```
 npm install
-npm run dev        # http://localhost:5173
+npm run dev        # [http://localhost:5173](https://memoria-zeta-brown.vercel.app)
 npm run typecheck
 ```
 
