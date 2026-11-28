@@ -1,24 +1,22 @@
 import type { Item, User } from './types'
 
-export const MOCK_USER: User = { name: 'Maya', hometown: 'Scarborough', yearFrom: 2008, yearTo: 2026 }
-export const FRANK: User = { name: 'Frank', hometown: 'Scarborough', yearFrom: 1992, yearTo: 2016 }
+// Demo personas: two people from the same Seoul neighbourhood, both now in Ontario.
+// Juyeon Lee, 20 (asker), and Kang Misook, 63 (the one who helps). Minho, 24, is a neighbour.
+export const JUYEON: User = { name: 'Juyeon', hometown: 'Seongnae-dong', yearFrom: 2006, yearTo: 2018 }
+export const MISOOK: User = { name: 'Misook', hometown: 'Seongnae-dong', yearFrom: 1988, yearTo: 2015 }
+export const MOCK_USER = JUYEON
 
 export const MOCK_ITEMS: Item[] = [
-  { id: 'i1', type: 'experience', text: 'The jingle the ice cream truck played on our street, ~2012', roomId: 'kitchen', slotId: 'k5',
-    status: 'lost', author: 'Maya', hometown: 'Scarborough', yearFrom: 2003, yearTo: 2012, altText: 'Faded cassette, lost',
+  // The demo memory: Juyeon can't remember it; Misook answers; Juyeon taps "That's it" -> "Found with Misook".
+  { id: 'i1', type: 'object', text: 'Sticky red strawberry candy from the stationery shop by the school gate, ~2012', roomId: 'kitchen', slotId: 'k3',
+    status: 'lost', author: 'Juyeon', hometown: 'Seongnae-dong', yearFrom: 2006, yearTo: 2018, altText: 'Faded candy, lost',
     replies: [], rememberCount: 6 },
-  { id: 'i2', type: 'object', text: 'Sour candy ropes in a long tube from the corner store', roomId: 'kitchen', slotId: 'k4',
-    status: 'found', author: 'Maya', hometown: 'Scarborough', yearFrom: 2003, yearTo: 2012, altText: 'Sour candy tube, found',
-    replies: [{ id: 'r1', itemId: 'i2', author: 'Frank', text: 'That was Lee’s Variety on Sheppard. Mr. Lee made those himself. He stopped when he retired in 2016.',
-      transcript: 'That was Lee’s Variety on Sheppard. Mr. Lee made those himself. He stopped when he retired in 2016.', verdict: 'thats-it' }],
-    foundReplyId: 'r1', rememberCount: 18 },
-  { id: 'i4', mode: 'shared', type: 'experience', text: 'Friday pizza lunches at Agincourt PS, ~2014', roomId: 'kitchen', slotId: 'k6',
-    status: 'lost', author: 'Maya', hometown: 'Scarborough', yearFrom: 2008, yearTo: 2026, altText: 'Pizza lunch memory, shared',
+  { id: 'i4', mode: 'shared', type: 'experience', text: 'Summer nights playing gonggi on the apartment steps', roomId: 'kitchen', slotId: 'k5',
+    status: 'lost', author: 'Juyeon', hometown: 'Seongnae-dong', yearFrom: 2006, yearTo: 2018, altText: 'Gonggi memory, shared',
     replies: [
-      { id: 'r2', itemId: 'i4', author: 'Frank', text: 'We’d swap crusts for the cheesiest corner slice every week.', hometown: 'Scarborough', yearFrom: 1992, yearTo: 2016 },
-      { id: 'r3', itemId: 'i4', author: 'Sam', text: 'Mrs. Patel always saved me the corner slice.', hometown: 'Scarborough', yearFrom: 2005, yearTo: 2010 },
+      { id: 'r2', itemId: 'i4', author: 'Misook', text: 'My grandkids played there every evening until the street lights came on.', hometown: 'Seongnae-dong', yearFrom: 1988, yearTo: 2015 },
     ], rememberCount: 0 },
-  { id: 'i3', type: 'place', text: 'The arcade with the giant claw machine', roomId: 'living', slotId: 'l1',
-    status: 'lost', author: 'Sam', hometown: 'Scarborough', yearFrom: 2005, yearTo: 2010, altText: 'Faded building, lost',
+  { id: 'i3', type: 'place', text: 'The arcade upstairs from the bakery with the giant claw machine', roomId: 'living', slotId: 'l1',
+    status: 'lost', author: 'Minho', hometown: 'Seongnae-dong', yearFrom: 2003, yearTo: 2015, altText: 'Faded building, lost',
     replies: [], rememberCount: 2 },
 ]

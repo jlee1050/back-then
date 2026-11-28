@@ -13,7 +13,7 @@ export default function Inbox() {
   const list = waitingFor(items, mine)
   const shared = sharedFor(items, mine)
   return (
-    <main>
+    <main className="inbox">
       <button onClick={() => go('room')}><Icon name="back" /> Back</button>
       <h1>Were you there?</h1>
       {list.length === 0 && (

@@ -16,7 +16,7 @@ export default function RoomView() {
       <div className="row room-head">
         <button onClick={() => go('select')}>Rooms</button>
         <h1>{room.label}{room.built ? '' : ' (preview)'}</h1>
-        <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView}><Icon name="view" /> List view</button>
+        <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView} aria-label="List view"><Icon name="view" size={22} /> List</button>
       </div>
       {here.length === 0 && (
         <div className="empty">

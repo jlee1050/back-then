@@ -20,7 +20,7 @@
   --ink: var(--plum);             /* text on sticky-note paper: >= 5.3:1 even on the darkest painted pixel */
   --stamp: var(--brick);          /* "✓ FOUND" stamp on its cream label: >= 5.1:1 */
 
-  --font-ui: 'Nunito', system-ui, sans-serif;             /* interface text, labels, buttons, chips, nav, small print */
+  --font-ui: 'Fraunces', Georgia, 'Times New Roman', serif;  /* interface text, labels, buttons, chips, nav, small print */
   --font-human: 'Caveat', 'Segoe Print', cursive;           /* human-written memories and answers (min 20px) */
   --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;  /* headings and the app name */
   --tap: 48px;
@@ -84,11 +84,13 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
   border-style: solid; border-width: 30px 20px 18px 18px; border-image: var(--paper-img) 15 10 9 9 fill / 30px 20px 18px 18px stretch;
   image-rendering: pixelated; filter: var(--paper-tint, none) drop-shadow(1px 2px 1px rgba(0,0,0,.3)) drop-shadow(0 0 16px rgba(244,183,98,.22)); }
 .postit.found, .note.found { --paper-tint: var(--tint-found); }
+.postit.found { padding-top: 56px; }   /* keeps the first line of text clear of the FOUND stamp */
 /* Buttons on paper: secondary ones switch to plum text/border on a cream wash (cream text would fail on paper) */
 .postit button:not(.primary) { color: var(--ink); border-color: var(--ink); background: rgba(251,243,228,.6); }
 .pin { position: absolute; top: -18px; left: 50%; width: 40px; height: 36px; transform: translateX(-50%); pointer-events: none; image-rendering: pixelated; }  /* pin-pixel.png 20x18 at 2x */
-.stamp { position: absolute; top: 2px; right: 10%; padding: 0 6px; border: 2px solid var(--stamp); border-radius: 4px;
-  color: var(--stamp); font: 700 .7em/1.5 var(--font-ui); letter-spacing: .06em; transform: rotate(-8deg); background: rgba(251,243,228,.7); }
+/* Rubber stamp: ~1.4x, tilted, overlapping the note's top-right corner (clear of the centred pin and of the text, which starts 40px down) */
+.stamp { position: absolute; top: 6px; right: -10px; z-index: 2; padding: 0 8px; border: 3px solid var(--stamp); border-radius: 6px;
+  color: var(--stamp); font: 700 .98em/1.5 var(--font-ui); letter-spacing: .06em; white-space: nowrap; transform: rotate(12deg); background: rgba(251,243,228,.7); }
 .postit button, .postit small { font-family: var(--font-ui); }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Sticky note button (3D scene notes) */
@@ -98,7 +100,7 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .note-type, .note-status { display: flex; align-items: center; gap: 4px; font-size: .8em; font-weight: 600; }
 .note-type { flex-wrap: wrap; }
 .note-status svg, .note-status > span { flex: none; }
-.note-type .stamp { position: static; margin-left: auto; font-size: .85em; }
+
 .note-text { font-size: max(20px, 1.25em); line-height: 1.2; }
 .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 /* 2D item mark: the type icon, faded while lost, solid once found (decorative; the type label says the same) */
@@ -112,12 +114,12 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .app.has-nav { padding-bottom: 104px; }
 .topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: var(--s1); margin: calc(-1 * var(--s3)) calc(-1 * var(--s3)) var(--s3); padding: max(var(--s1), env(safe-area-inset-top)) var(--s3) var(--s1);
   background: var(--surface); border-bottom: 1px solid rgba(238,154,84,.35); }
-.brand { margin: 0; }
+.brand { margin: 0; padding: 0 var(--s1); border: 0; background: none; color: var(--text); font-size: 1.15em; }
 /* 1px ring drawn inside the control so the whole thing is exactly 48px tall, same as the gear */
-.seg { display: inline-flex; height: var(--tap); margin-left: auto; border-radius: 999px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
-.seg button { height: var(--tap); border: 0; border-radius: 0; padding: 0 var(--s2); background: transparent; color: var(--text); }
+.seg { display: inline-flex; height: var(--tap); margin-left: auto; border-radius: 999px; overflow: hidden; }
+.seg button { white-space: nowrap; height: var(--tap); border: 0; border-radius: 0; padding: 0 12px; background: transparent; color: var(--text); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
-.icon-btn { width: var(--tap); height: var(--tap); padding: 0; display: inline-grid; place-items: center; border-width: 1px; }
+.icon-btn { flex: none; width: var(--tap); height: var(--tap); padding: 0; display: inline-grid; place-items: center; border-width: 1px; }
 .sheet { border: 0; box-shadow: 0 0 32px rgba(244,183,98,.18); border-radius: 16px; padding: var(--s3); width: min(358px, calc(100% - 32px)); color: var(--text); background: var(--surface); }
 .sheet::backdrop { background: rgba(43,33,46,.75); }
 .sheet h2 { margin-top: 0; }
@@ -149,9 +151,12 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .found-stage { height: 220px; }
 .found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.room-head { margin-bottom: var(--s3); flex-wrap: nowrap; }
-.room-head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 1.4em; text-align: center; }
-.room-head button { flex: none; padding: 0 var(--s2); }
+.room-head { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s1); margin: var(--s1) 0 var(--s3); }
+.room-head h1 { margin: 0; font-size: 1.4em; text-align: center; }
+.room-head button { padding: 0 12px; font-size: .85em; white-space: nowrap; }
+.room-head button:first-child { justify-self: start; }
+.room-head button:last-child { justify-self: end; }
+.room-head .icon { width: 22px; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
@@ -210,7 +215,8 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 .over-painting .room-head button:not([aria-pressed="true"]) { background: var(--surface); }
 .over-painting .room-head h1 { text-shadow: 0 1px 8px rgba(43,33,46,.9); }
 /* notes over the painting: the FOUND stamp sits on the paper's top-right corner (as on the Found screen) so it doesn't add a line */
-.painting-note .note-type .stamp { position: absolute; top: 4px; right: 8%; margin: 0; }
+.painting-note .note.found { padding-top: 88px; }   /* narrow kitchen notes: room for the stamp below the pin */
+.painting-note .stamp { top: 46px; right: -12px; }
 
 /* ---------- Painted window background (shared/PaintedBackground.tsx) ---------- */
 /* Fixed behind everything (film layers sit above it). Anchored centre-bottom so the window and the person stay visible.
@@ -219,6 +225,18 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 .bg-painting video, .bg-painting img { width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
 .bg-scrim { position: absolute; inset: 0;
   background: linear-gradient(rgba(43,33,46,.82) 0%, rgba(43,33,46,.72) 40%, rgba(43,33,46,.55) 62%, rgba(43,33,46,.66) 78%, rgba(43,33,46,.78) 88%, rgba(43,33,46,.84) 100%); }
+
+/* ---------- Add a memory ---------- */
+.add-screen { display: flex; flex-direction: column; gap: var(--s3); }
+.add-screen > * { margin: 0; }
+.add-screen h1 { line-height: 1.2; }
+.add-screen .field-group label { font-weight: 600; }
+
+/* ---------- Inbox ("Were you there?") ---------- */
+.inbox .postit { padding: 48px 36px 36px 34px; margin-bottom: var(--s6) !important; display: flex; flex-direction: column; gap: var(--s1); }
+.inbox .postit .row { margin-top: var(--s1); }
+.inbox .postit button { min-height: var(--tap); padding: 0 14px; font-size: .85em; border-radius: 999px; }
+.inbox .postit button .icon { width: 24px; }
 
 /* ---------- Room picker ("Your rooms") ---------- */
 /* Each room is one card button in its own palette colour (distinct from the plum page); plum text on each:
@@ -258,13 +276,12 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 ::placeholder { color: #c9c1b4; opacity: 1; }   /* 8.7:1 on the plum input */
 /* 6. intro block centred (heading, tagline, hero, steps); the form card stays left-aligned */
 .setup-title { padding-top: var(--s1); text-align: center; }   /* padding, not margin: a margin would collapse into the top bar margin */
-.setup-title h1 { font-size: 2.6em; line-height: 1.1; margin: 0 0 var(--s1); }
-.tagline { margin: 0; }
+.setup-title h1 { font-size: 1.7em; line-height: 1.2; margin: 0; }
 .hero { display: flex; justify-content: center; padding: var(--s3) 0; }
-.hero-note { width: min(300px, 100%); }
-.hero-text { margin: 0 0 var(--s1); }
+.hero-note { width: min(272px, 100%); aspect-ratio: 1; display: flex; flex-direction: column; justify-content: center; gap: var(--s2); padding: 48px 36px 36px 34px; }
+.hero-note .hero-text { margin: 0; font-size: 1.5em; line-height: 1.3; }
 .hero-note .stamp { animation: stamp-in .45s cubic-bezier(.2, 1.4, .4, 1) both; }
-@keyframes stamp-in { from { opacity: 0; transform: rotate(-8deg) scale(1.8); } to { opacity: 1; transform: rotate(-8deg) scale(1); } }
+@keyframes stamp-in { from { opacity: 0; transform: rotate(12deg) scale(1.8); } to { opacity: 1; transform: rotate(12deg) scale(1); } }
 .steps { list-style: none; padding: 0; margin: 0 0 var(--s4); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s1); align-items: start; text-align: center; }
 .steps li { display: grid; grid-template-rows: 28px auto; justify-items: center; align-content: start; gap: var(--s1); line-height: 1.25; }
 .steps li > span { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -273,7 +290,12 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 .card h2 { margin: 0; font-size: 1.25em; line-height: 1.25; }
 .field-group { display: flex; flex-direction: column; gap: var(--s1); }
 .card label { font-weight: 600; }
-.card input, .card select { width: 100%; min-height: var(--tap); padding: 0 var(--s2); font: inherit; background: var(--bg); }
+.card input, .card select { width: 100%; min-height: var(--tap); padding: 0 var(--s2); font: inherit; background-color: var(--bg); }
+/* selects: custom chevron 16px in from the right edge, text padding matches the inputs */
+.card select, .field select { appearance: none; -webkit-appearance: none; padding-right: var(--s6);
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23fbf3e4' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>");
+  background-repeat: no-repeat; background-position: right var(--s2) center; background-size: 16px; }
+.field select { background-color: var(--bg); color: var(--text); border: 2px solid var(--line); border-radius: 8px; }
 .year-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
 .year-pair > div { display: flex; flex-direction: column; gap: var(--s1); }
 .field-error { margin: 0; color: var(--text-2); display: flex; gap: var(--s1); align-items: center; }
