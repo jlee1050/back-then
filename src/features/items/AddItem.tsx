@@ -28,7 +28,7 @@ export default function AddItem() {
       {/* TODO(B): tap-to-start / tap-to-stop recorder (NOT hold-to-talk) + live captions + editable transcript */}
       <button disabled>Record by voice (coming)</button>
       <p><small>Public places only. Don’t include home addresses or private names.</small></p>
-      <div className="row"><button onClick={() => go('room')}>Cancel</button><button className="primary" onClick={post} disabled={!free}>Post</button></div>
+      <div className="row"><button onClick={() => go('room')}>Cancel</button><button className="primary" onClick={post} disabled={!free || !text.trim()}>Post</button></div>
     </main>
   )
 }

@@ -16,6 +16,8 @@ interface AppState {
   addReply: (r: Reply) => void
   confirmReply: (itemId: string, replyId: string) => void   // "That's it"
   rejectReply: (itemId: string, replyId: string) => void    // "Not quite"
+  remember: (itemId: string) => void
+  switchUser: (u: User) => void
   setPrefs: (p: Partial<Pick<AppState, 'reduceMotion' | 'textScale' | 'listView'>>) => void
 }
 
@@ -41,5 +43,7 @@ export const useApp = create<AppState>((set) => ({
       ...i, replies: i.replies.map((r) => (r.id === replyId ? { ...r, verdict: 'not-quite' } : r)),
     }),
   })),
+  remember: (itemId) => set((s) => ({ items: s.items.map((i) => (i.id === itemId ? { ...i, rememberCount: i.rememberCount + 1 } : i)) })),
+  switchUser: (user) => set({ user, screen: 'room' }),
   setPrefs: (p) => set(p),
 }))

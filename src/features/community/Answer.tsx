@@ -12,7 +12,7 @@ export default function Answer() {
       <h1 className="human">{item.text}</h1>
       <label>What do you remember?<textarea className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} /></label>
       {/* TODO(C): tap-to-record with live captions, editable transcript */}
-      <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text }); go('inbox') }}>Send</button>
+      <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text }); go('inbox') }} disabled={!text.trim()}>Send</button>
     </main>
   )
 }
