@@ -4,10 +4,10 @@ import type { RoomDef } from '../../shared/types'
  *  Phone layout: models sit on the furniture (pos3d); notes are pinned in a 2-column x 3-row grid (note3d)
  *  so they never overlap at Default text size. Rows: top = above the shelves, middle = window, bottom = by the counter. */
 export const KITCHEN_VIEW = {
-  height: 600,                                     // canvas height in px
+  height: 630,                                     // canvas height in px
   camera: [0.4, 2.7, 11.4] as [number, number, number],
   lookAt: [0, 1.5, -2.3] as [number, number, number],
-  fov: 51,
+  fov: 53.2,                                       // keep px-per-unit when changing height: tan(fov/2) scales with height
 }
 
 // Slots are fixed positions. Zones are left undefined for the MVP; add `zone: 'window' | 'shelf' | 'radio'` later.

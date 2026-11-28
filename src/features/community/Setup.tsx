@@ -43,7 +43,7 @@ export default function Setup() {
   return (
     <main className="setup">
       <header className="setup-title">
-        <h1 className="human">{APP_NAME}</h1>
+        <h1>{APP_NAME}</h1>
         <p className="tagline">Some memories only the people who were there can finish.</p>
       </header>
 
