@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../../shared/store'
 import { ROOMS } from '../rooms/rooms'
 import { rememberLabel } from '../../shared/format'
+import { Pin } from './StickyNote'
 
 export default function ItemDetail() {
   const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
@@ -17,7 +18,8 @@ export default function ItemDetail() {
       <h2>Replies</h2>
       {item.replies.length === 0 && <p>No replies yet. People from {item.hometown} will see this.</p>}
       {item.replies.map((r) => (
-        <div key={r.id} className="postit" style={{ marginBottom: 8 }}>
+        <div key={r.id} className="postit" style={{ marginBottom: 20 }}>
+          <Pin />
           <strong>{r.author}</strong>: <span className="human">{r.text}</span>
           {r.transcript && <div><small>Transcript: {r.transcript}</small></div>}
           {mine && item.status === 'lost' && (

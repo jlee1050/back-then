@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../../shared/store'
 import { TYPE_LABEL } from '../../shared/types'
 import { ROOMS } from '../rooms/rooms'
-import { TypeIcon } from '../items/StickyNote'
+import { Pin, TypeIcon } from '../items/StickyNote'
 
 export default function Answer() {
   const { items, itemId, user, addReply, go } = useApp()
@@ -15,6 +15,7 @@ export default function Answer() {
       <h1>Help {item.author} remember</h1>
       {/* Context: the memory, its type and room */}
       <div className={`postit paper-${item.type}`} style={{ marginBottom: 16 }}>
+        <Pin />
         <span className="note-type"><TypeIcon type={item.type} /> {TYPE_LABEL[item.type]} · in the {ROOMS.find((r) => r.id === item.roomId)?.label}</span>
         <p className="human" style={{ margin: '4px 0 0' }}>{item.text}</p>
       </div>

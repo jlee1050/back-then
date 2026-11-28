@@ -5,7 +5,7 @@ import { rememberLabel } from '../../shared/format'
 import { hasWebGL } from '../../shared/webgl'
 import ErrorBoundary from '../../shared/ErrorBoundary'
 import ItemModel3D from '../items/ItemModel3D'
-import { FoundStamp, foundBy, tiltStyle } from '../items/StickyNote'
+import { FoundStamp, Pin, foundBy, tiltStyle } from '../items/StickyNote'
 
 // Signature moment: the ghost becomes solid (skipped to the end when reduceMotion is on).
 export default function Found() {
@@ -29,6 +29,7 @@ export default function Found() {
       )}
       <div role="status"><h1 className="found-title">✓ Found{by ? ` with ${by}` : ''}</h1></div>
       <div className={`postit paper-${item.type} found`} style={{ ...tiltStyle(item.id, reduceMotion), marginBottom: 16 }}>
+        <Pin />
         <FoundStamp />
         <p className="human" style={{ margin: 0 }}>{item.text}</p>
       </div>

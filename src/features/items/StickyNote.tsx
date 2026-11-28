@@ -37,6 +37,9 @@ export function tiltFor(id: string, reduce: boolean) {
 }
 export const tiltStyle = (id: string, reduce: boolean) => ({ '--tilt': `${tiltFor(id, reduce)}deg` }) as CSSProperties
 
+/** Hand-drawn push pin at the top of every sticky note. Decorative only. */
+export const Pin = () => <img className="pin" src="/assets/pin.png" alt="" aria-hidden="true" />
+
 /** Decorative "✓ FOUND" stamp; the status is also in text, so it's hidden from screen readers. */
 export const FoundStamp = () => <span className="stamp" aria-hidden="true">✓ FOUND</span>
 
@@ -46,6 +49,7 @@ export default function StickyNote({ item, onOpen }: { item: Item; onOpen: () =>
   const found = item.status === 'found'
   return (
     <button className={`note paper-${item.type}${found ? ' found' : ''}`} style={tiltStyle(item.id, reduce)} onClick={onOpen} aria-label={noteLabel(item)}>
+      <Pin />
       <span className="note-type"><TypeIcon type={item.type} /> {TYPE_LABEL[item.type]}{found && <FoundStamp />}</span>
       <span className="note-text human clamp2">{item.text}</span>
       <span className="note-status"><StatusIcon item={item} /> {statusText(item)}</span>
