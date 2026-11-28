@@ -1,9 +1,11 @@
+import { useState } from 'react'
 import { useApp } from '../../shared/store'
 import { ROOMS } from '../rooms/rooms'
 import { rememberLabel } from '../../shared/format'
 
 export default function ItemDetail() {
   const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
+  const [reported, setReported] = useState(false)
   const item = items.find((i) => i.id === itemId)
   if (!item) return <main><button onClick={() => go('room')}>Back</button></main>
   const mine = item.author === user?.name
@@ -27,7 +29,8 @@ export default function ItemDetail() {
           {r.verdict === 'not-quite' && <small>Not quite</small>}
         </div>
       ))}
-      <button onClick={() => alert('Reported (demo)')}>Report</button>
+      <button onClick={() => setReported(true)} disabled={reported}>Report</button>
+      <p role="status" className="confirm">{reported ? 'Reported. Thanks, we’ll take a look.' : ''}</p>
     </main>
   )
 }

@@ -1,19 +1,20 @@
 import type { Item } from '../../shared/types'
 import { TYPE_LABEL } from '../../shared/types'
-import { replyLabel } from '../../shared/format'
+import { useApp } from '../../shared/store'
+import { FoundStamp, StatusIcon, TypeIcon, noteLabel, statusText, tiltStyle } from './StickyNote'
 
-// Ghost (lost) or filled object (found) + attached post-it. Status = word + icon, never colour alone.
-// TODO(B): swap the placeholder box for the low-poly silhouette per type; add the ghost-to-object animation
-//          (respect useApp().reduceMotion by jumping straight to the final state).
+// 2D item (room fallback + list view): ghost (lost) or filled block (found) + attached sticky note.
+// Status = word + icon, never colour alone. The 3D room uses ItemModel3D + StickyNote instead.
 export default function ItemSprite({ item, onOpen }: { item: Item; onOpen: () => void }) {
+  const reduce = useApp((s) => s.reduceMotion)
   const found = item.status === 'found'
   return (
-    <button onClick={onOpen} aria-label={`${item.altText}. ${TYPE_LABEL[item.type]}: ${item.text}`} style={{ textAlign: 'left', width: '100%' }}>
-      <div className={found ? '' : 'ghost'} style={{ height: 40 }} aria-hidden="true" />
-      <div className={`postit ${found ? 'found' : ''}`}>
-        <small>{TYPE_LABEL[item.type]}</small>
+    <button className="sprite" onClick={onOpen} aria-label={noteLabel(item)}>
+      <div className={found ? 'solid' : 'ghost'} style={{ height: 40 }} aria-hidden="true" />
+      <div className={`postit paper-${item.type}${found ? ' found' : ''}`} style={tiltStyle(item.id, reduce)}>
+        <span className="note-type"><TypeIcon type={item.type} /> {TYPE_LABEL[item.type]}{found && <FoundStamp />}</span>
         <div className="human clamp3">{item.text}</div>
-        <small>{found ? '✓ Found' : item.replies.length ? replyLabel(item.replies.length) : 'Lost'}</small>
+        <span className="note-status"><StatusIcon item={item} /> {statusText(item)}</span>
       </div>
     </button>
   )

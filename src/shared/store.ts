@@ -9,6 +9,7 @@ interface AppState {
   user: User | null; items: Item[]
   // accessibility prefs
   reduceMotion: boolean; textScale: 1 | 1.25 | 1.5; listView: boolean
+  toast: string | null
   go: (s: Screen, itemId?: string | null) => void
   selectRoom: (r: RoomId) => void
   setUser: (u: User) => void
@@ -18,6 +19,7 @@ interface AppState {
   rejectReply: (itemId: string, replyId: string) => void    // "Not quite"
   remember: (itemId: string) => void
   switchUser: (u: User) => void
+  showToast: (msg: string | null) => void
   setPrefs: (p: Partial<Pick<AppState, 'reduceMotion' | 'textScale' | 'listView'>>) => void
 }
 
@@ -25,7 +27,7 @@ export const useApp = create<AppState>((set) => ({
   screen: 'setup', roomId: 'kitchen', itemId: null,
   user: MOCK_USER, items: MOCK_ITEMS,
   reduceMotion: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
-  textScale: 1, listView: false,
+  textScale: 1, listView: false, toast: null,
   go: (screen, itemId) => set((s) => ({ screen, itemId: itemId === undefined ? s.itemId : itemId })),
   selectRoom: (roomId) => set({ roomId, screen: 'room' }),
   setUser: (user) => set({ user }),
@@ -45,5 +47,6 @@ export const useApp = create<AppState>((set) => ({
   })),
   remember: (itemId) => set((s) => ({ items: s.items.map((i) => (i.id === itemId ? { ...i, rememberCount: i.rememberCount + 1 } : i)) })),
   switchUser: (user) => set({ user, screen: 'room' }),
+  showToast: (toast) => set({ toast }),
   setPrefs: (p) => set(p),
 }))

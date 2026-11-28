@@ -5,6 +5,10 @@
   --font-ui: system-ui, sans-serif;          /* interface text */
   --font-human: Georgia, 'Times New Roman', serif; /* human-written memories (swap for handwritten face) */
   --tap: 48px;
+  /* Sticky-note paper per type (ink on paper must stay >= 4.5:1) */
+  --note-place: #cfe5f2; --note-object: #f6d860; --note-experience: #f6cad3;
+  --found-ink: #155a3c;      /* "✓ FOUND" stamp text, >= 4.5:1 on every note paper */
+  --tape: rgba(255, 255, 255, .6);
   /* 3D kitchen palette (read by KitchenScene3D / ItemModel3D) */
   --k-floor: #c99a6b; --k-wall: #f1dcc0; --k-wall-side: #e6cba8; --k-trim: #8a5a3b;
   --k-counter: #b9784a; --k-counter-top: #efe6d6; --k-fridge: #e9efe9; --k-radio: #a64b3c;
@@ -22,6 +26,15 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .human { font-family: var(--font-human); }
 .postit { background: var(--postit); padding: 10px 12px; border-radius: 4px; box-shadow: 2px 3px 0 rgba(0,0,0,.18); }
 .postit.found { background: var(--found); }
+/* Sticky note look, shared by 2D notes (.postit) and 3D scene notes (.note) */
+.postit, .note { position: relative; transform: rotate(var(--tilt, 0deg)); }
+.postit.paper-place, .note.paper-place { background: var(--note-place); }
+.postit.paper-object, .note.paper-object { background: var(--note-object); }
+.postit.paper-experience, .note.paper-experience { background: var(--note-experience); }
+.postit::before, .note::before { content: ''; position: absolute; top: -9px; left: 50%; width: 56px; height: 18px;
+  transform: translateX(-50%) rotate(-2deg); background: var(--tape); box-shadow: 0 1px 1px rgba(0,0,0,.08); pointer-events: none; }
+.stamp { position: absolute; top: 6px; right: 6px; padding: 0 6px; border: 2px solid var(--found-ink); border-radius: 4px;
+  color: var(--found-ink); font: 800 .7em/1.5 var(--font-ui); letter-spacing: .06em; transform: rotate(-8deg); background: rgba(255,255,255,.35); }
 .postit button, .postit small { font-family: var(--font-ui); }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Sticky note button (3D scene notes) */
@@ -29,9 +42,50 @@ button.primary { background: var(--accent); color: #fff; border-color: var(--acc
 .note { display: flex; flex-direction: column; gap: 2px; width: 172px; text-align: left; padding: 8px 10px;
   background: var(--postit); color: var(--ink); border: 0; border-radius: 4px; box-shadow: 2px 3px 0 rgba(0,0,0,.18); font-family: var(--font-ui); }
 .note-type, .note-status { display: flex; align-items: center; gap: 4px; font-size: .8em; font-weight: 600; }
+.note-type { flex-wrap: wrap; }
+.note-status svg, .note-status > span { flex: none; }
+.note-type .stamp { position: static; margin-left: auto; font-size: .85em; }
 .note-text { font-size: 1em; line-height: 1.25; }
 .clamp3 { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
 .ghost { opacity: .55; border: 2px dashed var(--ghost); border-radius: 8px; }
+.solid { background: var(--found); border-radius: 8px; }
+.sprite { text-align: left; width: 100%; border: 0; background: none; padding: 4px; }
+.note-list { list-style: none; padding: 0; display: grid; gap: 16px; }
+
+/* App shell */
+.app.has-nav { padding-bottom: 104px; }
+.topbar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 8px; margin: -16px -16px 16px; padding: 8px 16px;
+  background: var(--surface); border-bottom: 1px solid rgba(31,36,48,.15); }
+.brand { font-weight: 800; margin-right: auto; }
+.seg { display: inline-flex; border: 2px solid var(--ink); border-radius: 999px; overflow: hidden; }
+.seg button { border: 0; border-radius: 0; padding: 6px 14px; background: var(--surface); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.icon-btn { width: var(--tap); padding: 0; display: inline-grid; place-items: center; }
+.sheet { border: 0; border-radius: 16px; padding: 20px; width: min(440px, calc(100% - 24px)); color: var(--ink); background: var(--surface); }
+.sheet::backdrop { background: rgba(31,36,48,.45); }
+.sheet h2 { margin-top: 0; }
+.field { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.field select { font: inherit; min-height: var(--tap); }
+.field.check input { width: 24px; height: 24px; min-height: 0; }
+.bottomnav { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: min(520px, 100%); z-index: 30; display: flex; gap: 8px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: var(--surface); border-top: 1px solid rgba(31,36,48,.15); }
+.bottomnav button { flex: 1; padding: 8px; position: relative; }
+.bottomnav button[aria-current="page"] { box-shadow: inset 0 -4px 0 var(--accent); font-weight: 700; }
+.badge { display: inline-grid; place-items: center; min-width: 24px; height: 24px; margin-left: 6px; padding: 0 6px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-size: .8em; font-weight: 700; }
+.toast { position: fixed; left: 50%; bottom: 112px; transform: translate(-50%, 8px); z-index: 40; max-width: min(480px, calc(100% - 24px));
+  padding: 12px 16px; border-radius: 12px; background: var(--ink); color: #fff; opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+.chips { list-style: none; padding: 0; margin: 0 0 12px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(31,36,48,.3); background: var(--surface); }
+.empty { padding: 16px; margin: 12px 0; border: 2px dashed var(--ghost); border-radius: 12px; }
+.empty p { margin-top: 0; }
+.confirm { min-height: 1.4em; }
+.found-stage { height: 220px; }
+.found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+.reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
+/* Disabled: dashed outline + text, still >= 4.5:1 (not just faded) */
+button:disabled, button.primary:disabled { background: var(--surface); color: #5c6170; border: 2px dashed #5c6170; cursor: not-allowed; }

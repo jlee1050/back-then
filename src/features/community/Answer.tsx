@@ -1,5 +1,8 @@
 import { useState } from 'react'
 import { useApp } from '../../shared/store'
+import { TYPE_LABEL } from '../../shared/types'
+import { ROOMS } from '../rooms/rooms'
+import { TypeIcon } from '../items/StickyNote'
 
 export default function Answer() {
   const { items, itemId, user, addReply, go } = useApp()
@@ -9,11 +12,19 @@ export default function Answer() {
   return (
     <main>
       <button onClick={() => go('inbox')}>Back</button>
-      <h1 className="human">{item.text}</h1>
+      <h1>Help {item.author} remember</h1>
+      {/* Context: the memory, its type and room */}
+      <div className={`postit paper-${item.type}`} style={{ marginBottom: 16 }}>
+        <span className="note-type"><TypeIcon type={item.type} /> {TYPE_LABEL[item.type]} · in the {ROOMS.find((r) => r.id === item.roomId)?.label}</span>
+        <p className="human" style={{ margin: '4px 0 0' }}>{item.text}</p>
+      </div>
       <label htmlFor="answer-text">What do you remember?</label>
       <textarea id="answer-text" className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
       {/* TODO(C): tap-to-record with live captions, editable transcript */}
-      <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text }); go('inbox') }} disabled={!text.trim()}>Send</button>
+      <div className="row">
+        <button disabled>Answer by voice (coming soon)</button>
+        <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text }); go('inbox') }} disabled={!text.trim()}>Send</button>
+      </div>
     </main>
   )
 }

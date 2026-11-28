@@ -8,17 +8,23 @@ import Inbox from './features/community/Inbox'
 import Answer from './features/community/Answer'
 import Found from './features/community/Found'
 import ErrorBoundary from './shared/ErrorBoundary'
+import TopBar from './shell/TopBar'
+import BottomNav from './shell/BottomNav'
+import Toast from './shell/Toast'
 
 // One screen at a time, driven by the store. No router needed for the demo.
 export default function App() {
   const screen = useApp((s) => s.screen)
   const scale = useApp((s) => s.textScale)
+  const reduce = useApp((s) => s.reduceMotion)
+  const withNav = screen === 'room' || screen === 'inbox' || screen === 'found'
   return (
     <ErrorBoundary fallback={(e) => (
       <div className="app"><h1>Something broke on this screen</h1><pre style={{ whiteSpace: 'pre-wrap' }}>{e.message}</pre>
         <button onClick={() => useApp.getState().go('setup')}>Back to start</button></div>
     )}>
-    <div className="app" style={{ fontSize: `${scale * 18}px` }}>
+    <div className={`app${withNav ? ' has-nav' : ''}${reduce ? ' reduce-motion' : ''}`} style={{ fontSize: `${scale * 18}px` }}>
+      <TopBar />
       {screen === 'setup' && <Setup />}
       {screen === 'select' && <RoomSelect3D />}
       {screen === 'room' && <RoomView />}
@@ -27,6 +33,8 @@ export default function App() {
       {screen === 'inbox' && <Inbox />}
       {screen === 'answer' && <Answer />}
       {screen === 'found' && <Found />}
+      {withNav && <BottomNav />}
+      <Toast />
     </div>
     </ErrorBoundary>
   )
