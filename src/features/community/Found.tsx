@@ -1,17 +1,43 @@
+import { useState } from 'react'
+import { Canvas } from '@react-three/fiber'
 import { useApp } from '../../shared/store'
+import { rememberLabel } from '../../shared/format'
+import { hasWebGL } from '../../shared/webgl'
+import ErrorBoundary from '../../shared/ErrorBoundary'
+import ItemModel3D from '../items/ItemModel3D'
+import { FoundStamp, foundBy, tiltStyle } from '../items/StickyNote'
 
-// Signature moment. TODO(C+B): ghost-to-object animation, skipped when reduceMotion is on.
+// Signature moment: the ghost becomes solid (skipped to the end when reduceMotion is on).
 export default function Found() {
-  const { items, itemId, go } = useApp()
+  const { items, itemId, go, reduceMotion } = useApp()
+  const [thanked, setThanked] = useState(false)
   const item = items.find((i) => i.id === itemId)
   if (!item) return null
-  const by = item.replies.find((r) => r.id === item.foundReplyId)?.author
+  const by = foundBy(item)
   return (
-    <main role="status">
-      <h1>✓ Found{by ? ` with ${by}` : ''}</h1>
-      <div className="postit found human">{item.text}</div>
-      <p>{item.rememberCount} people remember this too.</p>
-      <div className="row"><button className="primary" onClick={() => alert('Shared (demo)')}>Send to a friend</button><button onClick={() => go('room')}>Back to room</button></div>
+    <main>
+      {hasWebGL() && (
+        <ErrorBoundary fallback={() => null}>
+          <div className="found-stage" aria-hidden="true">
+            <Canvas dpr={[1, 1.5]} camera={{ position: [0, 0.55, 1.7], fov: 40 }} onCreated={({ camera }) => camera.lookAt(0, 0.3, 0)}>
+              <ambientLight intensity={0.8} color="#fff1dc" />
+              <directionalLight position={[2, 3, 2]} intensity={1.1} color="#ffe2b8" />
+              <group scale={1.6}><ItemModel3D type={item.type} found animateToFound /></group>
+            </Canvas>
+          </div>
+        </ErrorBoundary>
+      )}
+      <div role="status"><h1 className="found-title">✓ Found{by ? ` with ${by}` : ''}</h1></div>
+      <div className={`postit paper-${item.type} found`} style={{ ...tiltStyle(item.id, reduceMotion), marginBottom: 16 }}>
+        <FoundStamp />
+        <p className="human" style={{ margin: 0 }}>{item.text}</p>
+      </div>
+      {item.rememberCount > 0 && <p>{rememberLabel(item.rememberCount)}.</p>}
+      <div className="row">
+        <button className="primary" onClick={() => setThanked(true)} disabled={thanked}>Thank {by ?? 'them'}</button>
+        <button onClick={() => go('room')}>Back to room</button>
+      </div>
+      <p role="status" className="confirm">{thanked ? `Thanks sent to ${by ?? 'them'}.` : ''}</p>
     </main>
   )
 }
