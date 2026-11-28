@@ -1,9 +1,7 @@
 import { useApp } from '../../shared/store'
 import { ROOMS } from './rooms'
 import ItemSprite from '../items/ItemSprite'
-import KitchenScene3D from './KitchenScene3D'
-import ErrorBoundary from '../../shared/ErrorBoundary'
-import { hasWebGL } from '../../shared/webgl'
+import PaintedKitchen from './PaintedKitchen'
 import { LensFlare } from '../../shared/FilmMood'
 
 // Demo user switcher and settings live in the top bar; Add / Were you there? live in the bottom nav.
@@ -11,9 +9,9 @@ export default function RoomView() {
   const { roomId, items, listView, go, setPrefs } = useApp()
   const room = ROOMS.find((r) => r.id === roomId)!
   const here = items.filter((i) => i.roomId === roomId)
-  const show3D = room.id === 'kitchen' && hasWebGL()
+  const painted = room.id === 'kitchen'
   return (
-    <main>
+    <main className={painted && !listView ? 'over-painting' : undefined}>
       <div className="row room-head">
         <button onClick={() => go('select')}>Rooms</button>
         <h1>{room.label}{room.built ? '' : ' (preview)'}</h1>
@@ -27,14 +25,14 @@ export default function RoomView() {
       )}
       {listView ? (
         here.length > 0 && <ul className="note-list">{here.map((i) => <li key={i.id}><ItemSprite item={i} onOpen={() => go('detail', i.id)} /></li>)}</ul>
-      ) : show3D ? (
-        // 3D kitchen; falls back to the 2D room if WebGL errors.
-        <ErrorBoundary fallback={() => renderRoom2D()}><KitchenScene3D room={room} items={here} onOpen={(id) => go('detail', id)} /></ErrorBoundary>
+      ) : painted ? (
+        // Hand-painted animated kitchen fills the screen behind the UI; notes are real buttons over it.
+        <PaintedKitchen room={room} items={here} onOpen={(id) => go('detail', id)} />
       ) : renderRoom2D()}
     </main>
   )
 
-  // 2D room: preview rooms, no WebGL, or 3D error. Items are absolutely positioned on slots (x,y in %).
+  // 2D room: preview rooms (bedroom, living room). Items are absolutely positioned on slots (x,y in %).
   function renderRoom2D() {
     return (
         <div style={{ position: 'relative', height: 660, background: room.color, borderRadius: 12, overflow: 'hidden' }}>

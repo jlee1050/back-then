@@ -29,10 +29,7 @@
      Found notes only get a very subtle warm brightness lift; status is carried by the "✓ FOUND" stamp + text. */
   --paper-img: url('/assets/note.png');
   --tint-found: brightness(1.05) saturate(1.05);
-  /* 3D kitchen palette (read by KitchenScene3D / ItemModel3D) */
-  --k-floor: #2a3338; --k-wall: #704446; --k-wall-side: #704446; --k-trim: #2b212e;
-  --k-cupboard: #595944; --k-counter: #fbf3e4; --k-counter-top: #fbf3e4; --k-fridge: #fbf3e4; --k-radio: #dc775d;
-  --k-sky: #2a3338; --k-street: #2b212e; --k-building-1: #595944; --k-building-2: #704446; --k-fog: #2b212e;
+  /* 3D palette (Found screen: ItemModel3D + its warm light) */
   --k-light: #f4b762;
   --m-house: #f4b762; --m-roof: #dc775d; --m-box: #ee9a54; --m-tape: #fbf3e4;
   --m-cassette: #dc775d; --m-label: #fbf3e4; --m-reel: #2b212e;
@@ -82,7 +79,6 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .postit button, .postit small { font-family: var(--font-ui); }
 .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* Sticky note button (3D scene notes) */
-.note-anchor { transform: translate(-50%, 0); pointer-events: auto; } /* the notes overlay is pointer-events:none so the canvas gets touches; notes must opt back in */
 .note { display: flex; flex-direction: column; gap: 2px; width: 158px; text-align: left; font-family: var(--font-ui); }
 .note-type, .note-status { display: flex; align-items: center; gap: 4px; font-size: .8em; font-weight: 600; }
 .note-type { flex-wrap: wrap; }
@@ -137,8 +133,9 @@ h1.human, h2.human { font-family: var(--font-human); line-height: 1.15; }
 .found-stage { height: 220px; }
 .found-title { font-size: 2em; margin: 8px 0 16px; }
 .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-.room-head { margin-bottom: var(--s3); }
-.room-head h1 { margin: 0; flex: 1 1 auto; font-size: 1.6em; }
+.room-head { margin-bottom: var(--s3); flex-wrap: nowrap; }
+.room-head h1 { margin: 0; flex: 1 1 auto; min-width: 0; font-size: 1.4em; text-align: center; }
+.room-head button { flex: none; padding: 0 var(--s2); }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 .reduce-motion *, .reduce-motion *::before { animation: none !important; transition: none !important; }
@@ -168,11 +165,26 @@ button:disabled, button.primary:disabled { background: transparent; color: var(-
 .flare-1 { width: 120px; height: 120px; top: -30px; right: -30px; background: radial-gradient(closest-side, rgba(244,183,98,.45), rgba(244,183,98,0)); }
 .flare-2 { width: 34px; height: 34px; top: 92px; right: 78px; background: radial-gradient(closest-side, rgba(244,183,98,.28), rgba(244,183,98,.08) 70%, rgba(244,183,98,0)); }
 .flare-3 { width: 56px; height: 56px; top: 150px; right: 128px; background: radial-gradient(closest-side, rgba(220,119,93,.22), rgba(220,119,93,.06) 70%, rgba(220,119,93,0)); }
-/* Faded-photo look: 3D kitchen canvas only (never UI or text) */
-.film-photo { filter: sepia(.15) saturate(1.1) contrast(.95) brightness(1.03); }
 /* Instant-photo "develop": washed-out + slightly soft -> full colour over 1.5s (Found note, first-screen hero) */
 .develop { animation: develop 1.5s ease-out both; }
 @keyframes develop { from { filter: saturate(.25) sepia(.35) brightness(1.15) blur(1.5px); opacity: .7; } to { filter: none; opacity: 1; } }
+
+/* ---------- Painted kitchen (rooms/PaintedKitchen.tsx) ---------- */
+/* The painting fills the screen (phone, or the desktop phone frame) behind the UI; film-mood layers sit on top of it.
+   True colours: no faded-photo filter here. Desktop parallax: the painting moves less than the notes. */
+.painting { position: fixed; inset: 0; z-index: -2; overflow: hidden; pointer-events: none;
+  transform: translate(calc(var(--px, 0) * -3px), calc(var(--py, 0) * -2px)) scale(1.02); transition: transform .4s ease-out; }
+.painting video, .painting img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
+/* scrim behind the top bar + room header only, so the heading and buttons stay readable; the painting stays true below */
+.painting-scrim { position: absolute; inset: 0; background: linear-gradient(rgba(43,33,46,.92) 0, rgba(43,33,46,.75) 16%, rgba(43,33,46,0) 30%); }
+.painting-notes { position: fixed; inset: 0; z-index: 5; pointer-events: none;
+  transform: translate(calc(var(--px, 0) * -6px), calc(var(--py, 0) * -4px)); transition: transform .4s ease-out; }
+.painting-note { position: absolute; pointer-events: auto; }
+/* room header over the painting: buttons get a solid surface so they stay readable on any part of the painting */
+.over-painting .room-head button:not([aria-pressed="true"]) { background: var(--surface); }
+.over-painting .room-head h1 { text-shadow: 0 1px 8px rgba(43,33,46,.9); }
+/* notes over the painting: the FOUND stamp sits on the paper's top-right corner (as on the Found screen) so it doesn't add a line */
+.painting-note .note-type .stamp { position: absolute; top: 4px; right: 8%; margin: 0; }
 
 /* ---------- Share a memory ---------- */
 .mode-toggle { border: 0; padding: 0; margin: 0 0 var(--s3); display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
