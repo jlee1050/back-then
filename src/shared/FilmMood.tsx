@@ -4,6 +4,9 @@
  *  Animations are slow (>= 1s per change) and switch off with reduceMotion (.reduce-motion / prefers-reduced-motion). */
 export default function FilmMood() {
   return (
+    <>
+    <div className="bg-gradient" aria-hidden="true" />
+    <div className="bloom" aria-hidden="true" />
     <div className="film" aria-hidden="true">
       <div className="film-leak leak-a" />
       <div className="film-leak leak-b" />
@@ -11,6 +14,7 @@ export default function FilmMood() {
       <div className="film-vignette" />
       <div className="film-grain" />
     </div>
+    </>
   )
 }
 

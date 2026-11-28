@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useApp } from '../../shared/store'
 import { ROOMS } from '../rooms/rooms'
 import { TYPE_LABEL, type ItemType } from '../../shared/types'
+import Icon from '../../shared/Icon'
 
 export default function AddItem() {
   const { user, roomId, items, addItem, go, showToast } = useApp()
@@ -43,10 +44,10 @@ export default function AddItem() {
       <label htmlFor="add-text">Describe it in a sentence</label>
       <textarea id="add-text" className="human" value={text} onChange={(e) => setText(e.target.value)} style={{ width: '100%' }} />
       {/* TODO(B): tap-to-start / tap-to-stop recorder (NOT hold-to-talk) + live captions + editable transcript */}
-      <button disabled>Record by voice (coming soon)</button>
+      <button disabled><Icon name="mic" /> Record by voice (coming soon)</button>
       <p><small>Public places only. Don’t include home addresses or private names.</small></p>
       {!free && <p>This room is full. Try another room.</p>}
-      <div className="row"><button onClick={() => go('room')}>Cancel</button><button className="primary" onClick={post} disabled={!free || !text.trim()}>Post</button></div>
+      <div className="row"><button onClick={() => go('room')}><Icon name="undo" /> Cancel</button><button className="primary" onClick={post} disabled={!free || !text.trim()}>Post</button></div>
     </main>
   )
 }

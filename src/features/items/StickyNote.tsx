@@ -4,6 +4,7 @@ import { TYPE_LABEL } from '../../shared/types'
 import { replyLabel, sharedLabel } from '../../shared/format'
 import { isShared } from '../../shared/types'
 import { useApp } from '../../shared/store'
+import Icon from '../../shared/Icon'
 
 export const foundBy = (item: Item) => item.replies.find((r) => r.id === item.foundReplyId)?.author
 
@@ -16,13 +17,13 @@ export function statusText(item: Item) {
 
 export function TypeIcon({ type }: { type: ItemType }) {
   const common = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, 'aria-hidden': true } as const
-  if (type === 'place') return <svg {...common}><path d="M3 11 12 4l9 7" /><path d="M5 10v10h14V10" /><path d="M10 20v-5h4v5" /></svg>
+  if (type === 'place') return <Icon name="place" size={24} />   // hand-drawn; Object/Experience keep their SVGs for now
   if (type === 'object') return <svg {...common}><path d="M3 8l9-4 9 4v9l-9 4-9-4z" /><path d="M3 8l9 4 9-4M12 12v9" /></svg>
   return <svg {...common}><rect x="2" y="6" width="20" height="12" rx="2" /><circle cx="8" cy="12" r="2" /><circle cx="16" cy="12" r="2" /><path d="M7 18l2-3h6l2 3" /></svg>
 }
 
 export function StatusIcon({ item }: { item: Item }) {
-  if (item.status === 'found') return <span aria-hidden="true">✓</span>
+  if (item.status === 'found') return <Icon name="found" size={24} />
   const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, 'aria-hidden': true } as const
   if (isShared(item)) return <svg {...common}><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z" /></svg>
   if (item.replies.length) return <svg {...common}><path d="M4 5h16v11H9l-5 4z" /></svg>

@@ -14,7 +14,7 @@ import StickyNote from '../items/StickyNote'
  *     and the bottom nav;
  *  4. keep notes off the small notes painted on the fridge (moved around them; covered only as a last resort).
  */
-const PAINTING = { w: 702, h: 1280 }
+const PAINTING = { w: 108, h: 197 }   // pixel kitchen (same composition and aspect as the 702x1280 painting)
 const KEEP_CLEAR = [{ x1: 19, y1: 63, x2: 34, y2: 78 }]   // painted notes on the fridge, % of the painting
 const MARGIN = 24, GAP = 12, PIN = 16   // px; PIN = how far a pin sticks out above its note (it may overlap the note above)
 
@@ -122,10 +122,10 @@ export default function PaintedKitchen({ room, items, onOpen }: { room: RoomDef;
     <div ref={scene} className="painted-kitchen">
       <div className="painting" role="img" aria-label="Hand-painted kitchen in golden-hour light">
         {reduce
-          ? <img src="/assets/kitchen/kitchen.png" alt="" aria-hidden="true" />
-          : <video autoPlay muted loop playsInline poster="/assets/kitchen/kitchen.png" aria-hidden="true">
-              <source src="/assets/kitchen/kitchen.webm" type="video/webm" />
-              <source src="/assets/kitchen/kitchen.mp4" type="video/mp4" />
+          ? <img src="/assets/pixel/kitchen-pixel.png" alt="" aria-hidden="true" />
+          : <video autoPlay muted loop playsInline poster="/assets/pixel/kitchen-pixel.png" aria-hidden="true">
+              <source src="/assets/pixel/kitchen-pixel.webm" type="video/webm" />
+              <source src="/assets/pixel/kitchen-pixel.mp4" type="video/mp4" />
             </video>}
         {/* LIGHT LAYER (later): sunlight streaks, public/assets/kitchen/light.png, goes here above the painting with
             mix-blend-mode: screen, e.g. <img className="painting-light" src="/assets/kitchen/light.png" alt="" aria-hidden="true" /> */}

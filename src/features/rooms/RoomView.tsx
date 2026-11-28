@@ -3,6 +3,7 @@ import { ROOMS } from './rooms'
 import ItemSprite from '../items/ItemSprite'
 import PaintedKitchen from './PaintedKitchen'
 import { LensFlare } from '../../shared/FilmMood'
+import Icon from '../../shared/Icon'
 
 // Demo user switcher and settings live in the top bar; Add / Were you there? live in the bottom nav.
 export default function RoomView() {
@@ -15,7 +16,7 @@ export default function RoomView() {
       <div className="row room-head">
         <button onClick={() => go('select')}>Rooms</button>
         <h1>{room.label}{room.built ? '' : ' (preview)'}</h1>
-        <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView}>List view</button>
+        <button onClick={() => setPrefs({ listView: !listView })} aria-pressed={listView}><Icon name="view" /> List view</button>
       </div>
       {here.length === 0 && (
         <div className="empty">

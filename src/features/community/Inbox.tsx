@@ -4,6 +4,7 @@ import { ROOMS } from '../rooms/rooms'
 import { sharedFor, waitingFor } from '../../shared/routing'
 import { Pin, StatusIcon, TypeIcon, statusText, tiltStyle } from '../items/StickyNote'
 import RememberForm from '../items/RememberForm'
+import Icon from '../../shared/Icon'
 
 // Routing rule lives in shared/routing.ts (also used for the bottom-nav badge).
 export default function Inbox() {
@@ -13,7 +14,7 @@ export default function Inbox() {
   const shared = sharedFor(items, mine)
   return (
     <main>
-      <button onClick={() => go('room')}>Back</button>
+      <button onClick={() => go('room')}><Icon name="back" /> Back</button>
       <h1>Were you there?</h1>
       {list.length === 0 && (
         <div className="empty">
@@ -26,7 +27,7 @@ export default function Inbox() {
           <Pin />
           <span className="note-type"><TypeIcon type={i.type} /> {TYPE_LABEL[i.type]} · in the {ROOMS.find((r) => r.id === i.roomId)?.label}</span>
           <div className="human">{i.text}</div>
-          <div className="row"><button className="primary" onClick={() => go('answer', i.id)}>I know this</button><button onClick={() => remember(i.id)}>I remember this too</button></div>
+          <div className="row"><button className="primary" onClick={() => go('answer', i.id)}><Icon name="answer" /> I know this</button><button onClick={() => remember(i.id)}>I remember this too</button></div>
         </div>
       ))}
       {shared.length > 0 && <>
