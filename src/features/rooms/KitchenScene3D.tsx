@@ -2,7 +2,7 @@ import { Canvas, useFrame } from '@react-three/fiber'
 import { Html } from '@react-three/drei'
 import { useMemo, useRef, type MutableRefObject } from 'react'
 import { Vector3 } from 'three'
-import type { Item, RoomDef } from '../../shared/types'
+import { isShared, type Item, type RoomDef } from '../../shared/types'
 import { useApp } from '../../shared/store'
 import { cssVar } from '../../shared/webgl'
 import ItemModel3D from '../items/ItemModel3D'
@@ -123,7 +123,7 @@ export default function KitchenScene3D({ room, items, onOpen }: { room: RoomDef;
             const pin: V3 = slot.note3d ?? [slot.pos3d[0], slot.pos3d[1] - 0.04, slot.pos3d[2]]
             return (
               <group key={i.id}>
-                <group position={slot.pos3d}><ItemModel3D type={i.type} found={i.status === 'found'} /></group>
+                <group position={slot.pos3d}><ItemModel3D type={i.type} found={i.status === 'found' || isShared(i)} /></group>
                 <Html portal={notes as MutableRefObject<HTMLElement>} position={pin} zIndexRange={[20, 0]}>
                   <div className="note-anchor"><StickyNote item={i} onOpen={() => onOpen(i.id)} /></div>
                 </Html>

@@ -2,7 +2,32 @@ import { useState } from 'react'
 import { useApp } from '../../shared/store'
 import { ROOMS } from '../rooms/rooms'
 import { rememberLabel } from '../../shared/format'
-import { Pin } from './StickyNote'
+import { Pin, statusText } from './StickyNote'
+import { isShared, type Item } from '../../shared/types'
+import RememberForm from './RememberForm'
+
+/** Shared memory: the memory, then everyone's "I remember this too" entries. No Found / That's it / Not quite. */
+function SharedDetail({ item, mine }: { item: Item; mine: boolean }) {
+  return (
+    <>
+      <h1 className="human">{item.text}</h1>
+      <p>{statusText(item)} · Room: {ROOMS.find((r) => r.id === item.roomId)?.label}</p>
+      <h2>I remember this too</h2>
+      {item.replies.length === 0 && <p>No one has added theirs yet. People from {item.hometown} will see this.</p>}
+      <ul className="remember-list">
+        {item.replies.map((r) => (
+          <li key={r.id} className="postit">
+            <Pin />
+            <span className="who">{r.author}{r.hometown ? ` · ${r.hometown}` : ''}{r.yearFrom && r.yearTo ? `, ${r.yearFrom}–${r.yearTo}` : ''}</span>
+            <span className="human">{r.text}</span>
+            {r.transcript && <div><small>Transcript: {r.transcript}</small></div>}
+          </li>
+        ))}
+      </ul>
+      {!mine && <RememberForm item={item} idPrefix="detail-remember" />}
+    </>
+  )
+}
 
 export default function ItemDetail() {
   const { items, itemId, user, go, confirmReply, rejectReply } = useApp()
@@ -13,6 +38,7 @@ export default function ItemDetail() {
   return (
     <main>
       <button onClick={() => go('room')}>Back</button>
+      {isShared(item) ? <SharedDetail item={item} mine={mine} /> : <>
       <h1 className="human">{item.text}</h1>
       <p>{item.status === 'found' ? '✓ Found' : 'Lost'} · {rememberLabel(item.rememberCount)} · Room: {ROOMS.find((r) => r.id === item.roomId)?.label}</p>
       <h2>Replies</h2>
@@ -31,6 +57,7 @@ export default function ItemDetail() {
           {r.verdict === 'not-quite' && <small>Not quite</small>}
         </div>
       ))}
+      </>}
       <button onClick={() => setReported(true)} disabled={reported}>Report</button>
       <p role="status" className="confirm">{reported ? 'Reported. Thanks, we’ll take a look.' : ''}</p>
     </main>

@@ -24,7 +24,7 @@ export default function Answer() {
       {/* TODO(C): tap-to-record with live captions, editable transcript */}
       <div className="row">
         <button disabled>Answer by voice (coming soon)</button>
-        <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text }); go('inbox') }} disabled={!text.trim()}>Send</button>
+        <button className="primary" onClick={() => { addReply({ id: crypto.randomUUID(), itemId: item.id, author: user.name, text, hometown: user.hometown, yearFrom: user.yearFrom, yearTo: user.yearTo }); go('inbox') }} disabled={!text.trim()}>Send</button>
       </div>
     </main>
   )

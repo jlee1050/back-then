@@ -5,6 +5,7 @@ import { TYPE_LABEL, type ItemType } from '../../shared/types'
 
 export default function AddItem() {
   const { user, roomId, items, addItem, go, showToast } = useApp()
+  const [mode, setMode] = useState<'lost' | 'shared'>('lost')
   const [type, setType] = useState<ItemType>('object')
   const [text, setText] = useState('')
   const room = ROOMS.find((r) => r.id === roomId)!
@@ -13,13 +14,21 @@ export default function AddItem() {
   function post() {
     if (!user || !free || !text.trim()) return
     addItem({ id: crypto.randomUUID(), type, text, roomId, slotId: free.id, status: 'lost', author: user.name,
-      hometown: user.hometown, yearFrom: user.yearFrom, yearTo: user.yearTo, altText: `Faded ${type}, lost`, replies: [], rememberCount: 0 })
+      hometown: user.hometown, yearFrom: user.yearFrom, yearTo: user.yearTo, replies: [], rememberCount: 0,
+      ...(mode === 'shared' ? { mode, altText: `${TYPE_LABEL[type]} memory, shared` } : { altText: `Faded ${type}, lost` }) })
     showToast(`Posted. People from ${user.hometown} will see this.`)
     go('room')
   }
   return (
     <main>
-      <h1>What can’t you remember?</h1>
+      <fieldset className="mode-toggle">
+        <legend className="sr-only">Kind of sticky note</legend>
+        <input type="radio" id="mode-lost" name="note-mode" value="lost" checked={mode === 'lost'} onChange={() => setMode('lost')} />
+        <label htmlFor="mode-lost">Help me remember</label>
+        <input type="radio" id="mode-shared" name="note-mode" value="shared" checked={mode === 'shared'} onChange={() => setMode('shared')} />
+        <label htmlFor="mode-shared">Share a memory</label>
+      </fieldset>
+      <h1>{mode === 'shared' ? 'What do you want to share?' : 'What can’t you remember?'}</h1>
       {/* Clues that travel with the note */}
       <ul className="chips" aria-label="This note will include">
         <li className="chip">in the {room.label}</li>

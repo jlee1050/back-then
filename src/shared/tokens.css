@@ -133,6 +133,20 @@ option { background: var(--surface); color: var(--text); }
 /* Disabled: dashed orange border, cream text at full opacity (not just faded) */
 button:disabled, button.primary:disabled { background: transparent; color: var(--text); border: 2px dashed var(--line); cursor: not-allowed; }
 
+/* ---------- Share a memory ---------- */
+.mode-toggle { border: 0; padding: 0; margin: 0 0 12px; display: grid; grid-template-columns: 1fr 1fr; border: 2px solid var(--line); border-radius: 999px; overflow: hidden; }
+.mode-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.mode-toggle label { display: grid; place-items: center; min-height: var(--tap); padding: 4px 8px; text-align: center; line-height: 1.15; cursor: pointer; }
+.mode-toggle input:checked + label { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.mode-toggle input:focus-visible + label { outline: 3px solid var(--focus); outline-offset: -5px; box-shadow: inset 0 0 0 2px var(--plum); }
+.remember-form { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.remember-form label { font-weight: 600; }
+.remember-form textarea { width: 100%; }
+.postit .confirm { color: var(--ink); }
+.remember-list { list-style: none; padding: 0; margin: 16px 0; display: grid; gap: 24px; }
+.who { display: block; font-size: .8em; font-weight: 700; }
+.section-title { margin: 32px 0 20px; font-size: 1.3em; }
+
 /* ---------- First screen (Setup) ---------- */
 ::placeholder { color: #c9c1b4; opacity: 1; }   /* 8.7:1 on the plum input */
 .setup-title h1 { font-size: 2.6em; line-height: 1.1; margin: 8px 0 4px; }

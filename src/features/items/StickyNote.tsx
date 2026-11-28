@@ -1,13 +1,15 @@
 import type { CSSProperties } from 'react'
 import type { Item, ItemType } from '../../shared/types'
 import { TYPE_LABEL } from '../../shared/types'
-import { replyLabel } from '../../shared/format'
+import { replyLabel, sharedLabel } from '../../shared/format'
+import { isShared } from '../../shared/types'
 import { useApp } from '../../shared/store'
 
 export const foundBy = (item: Item) => item.replies.find((r) => r.id === item.foundReplyId)?.author
 
 /** Status as words (always paired with an icon in the UI, never colour alone). */
 export function statusText(item: Item) {
+  if (isShared(item)) return sharedLabel(item.replies.length)
   if (item.status === 'found') { const by = foundBy(item); return `Found${by ? ` with ${by}` : ''}` }
   return item.replies.length ? replyLabel(item.replies.length) : 'Lost'
 }
@@ -22,6 +24,7 @@ export function TypeIcon({ type }: { type: ItemType }) {
 export function StatusIcon({ item }: { item: Item }) {
   if (item.status === 'found') return <span aria-hidden="true">✓</span>
   const common = { width: 16, height: 16, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2, 'aria-hidden': true } as const
+  if (isShared(item)) return <svg {...common}><path d="M12 20s-7-4.4-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.6 12 20 12 20z" /></svg>
   if (item.replies.length) return <svg {...common}><path d="M4 5h16v11H9l-5 4z" /></svg>
   return <svg {...common}><circle cx="12" cy="12" r="8" strokeDasharray="3 3" /></svg>
 }

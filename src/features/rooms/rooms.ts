@@ -19,8 +19,8 @@ export const ROOMS: RoomDef[] = [
     { id: 'k2', roomId: 'kitchen', x: 52, y: 2, pos3d: [-0.6, 1.54, -2.38], note3d: [1.85, 3.0, -2.3] },
     { id: 'k3', roomId: 'kitchen', x: 2, y: 35, pos3d: [0.45, 2.53, -2.3], note3d: [-1.85, 7.5, -2.3] },
     { id: 'k4', roomId: 'kitchen', x: 52, y: 35, pos3d: [1.25, 3.18, -2.3], note3d: [1.85, 7.5, -2.3] },
-    { id: 'k5', roomId: 'kitchen', x: 2, y: 68, pos3d: [1.6, 1.03, -2.0], note3d: [-1.85, -1.5, -2.3] },
-    { id: 'k6', roomId: 'kitchen', x: 52, y: 68, pos3d: [2.95, 1.03, -2.0], note3d: [1.85, -1.5, -2.3] } ] },
+    { id: 'k5', roomId: 'kitchen', x: 2, y: 68, pos3d: [1.6, 1.03, -2.0], note3d: [-1.85, -1.3, -2.3] },
+    { id: 'k6', roomId: 'kitchen', x: 52, y: 68, pos3d: [2.95, 1.03, -2.0], note3d: [1.85, -1.3, -2.3] } ] },
   { id: 'bedroom', label: 'Bedroom', color: '#2a3338', built: false, slots: [
     { id: 'b1', roomId: 'bedroom', x: 15, y: 20 }, { id: 'b2', roomId: 'bedroom', x: 60, y: 40 } ] },
   { id: 'living', label: 'Living room', color: '#595944', built: false, slots: [
